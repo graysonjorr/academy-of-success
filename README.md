@@ -28,7 +28,7 @@ Shared pieces:
 - `planning/`: lesson plans (not part of the site)
 - `topics/data-analytics/module-N/`: hand-written module notes (and the Module 1 quiz). Module 2's figures are drawn by `make_figures.py` there
 - `topics/ap-statistics/unit-N/`: hand-written AP Statistics unit notes. Unit 1's figures are drawn by `make_figures.py` there, which also asserts every number quoted in the notes
-- `topics/maisa-statistics/`: Maisa Statistics course page (chapters 1–8 and 10, 32 sections; none built yet)
+- `topics/maisa-statistics/`: Maisa Statistics (chapters 1–8 and 10, 32 sections). `build_index.py` writes the course page from the outline and its `BUILT` list. Chapter 8 (8.1–8.4 + quiz) is built: each section's `build.py` writes notes + practice, `build_quiz.py` writes the quiz, and `chapter-8/ch8.py` holds the shared z/t math (Table F is computed, not typed) and figure style
 - `tools/lessonkit.py`: notebook, zip, and lesson-page helpers that each `build.py` uses
 
 ### Editing a lesson
@@ -42,6 +42,9 @@ python topics/pandas/movies-cleaning/build.py
 python topics/sql/moneyball/build.py
 python topics/data-viz/moneyball-charts/build.py
 python topics/ap-statistics/unit-1/lesson-1/build.py
+for n in 1 2 3 4; do python3 topics/maisa-statistics/chapter-8/section-$n/build.py; done
+python3 topics/maisa-statistics/chapter-8/build_quiz.py
+python3 topics/maisa-statistics/build_index.py
 ```
 
 Each build regenerates the starter zip (blank notebook + its CSVs), the executed solutions notebook, and the lesson page. The data viz build also exports each solution chart to `img/` as the "target" shown on the page. The AP Statistics builds have no notebook: they draw the graphs students read into `img/` and write the page, using `render_practice_page` in `tools/lessonkit.py`. Every number in a check or model answer is asserted against the data, so a wrong number fails the build.

@@ -269,6 +269,9 @@ def render_lesson_page(out, *, key, lang, page_title, crumbs, badges, heading_ht
 # For courses without notebooks (the AP courses): the data is shown on the page and
 # answers are written, so the solution is a model answer in HTML instead of code.
 
+AP_LEGAL = '<p class="legal">AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.</p>'
+
+
 def practice_card(i, q, key):
     """q: dict with title, concept, task (HTML), check, hint, solution (HTML); optional data (HTML), note (+ note_label).
     title, concept, check, hint and note use inline_md; task, data and solution are raw HTML."""
@@ -292,8 +295,9 @@ def practice_card(i, q, key):
 
 
 def render_practice_page(out, *, key, page_title, crumbs, badges, heading_html, lede_html, stats,
-                         intro_html, questions, after_html="", root="../../../"):
-    """Write a practice lesson's index.html: hero, intro, then question cards with progress checkboxes."""
+                         intro_html, questions, after_html="", root="../../../", legal=AP_LEGAL):
+    """Write a practice lesson's index.html: hero, intro, then question cards with progress checkboxes.
+    legal: footer fine print (the AP trademark line by default; pass "" for non-AP courses)."""
     total = len(questions)
     crumb_html = f'<a href="{root}index.html">home</a> / ' + " / ".join(
         f'<a href="{href}">{label}</a>' if href else label for label, href in crumbs
@@ -364,7 +368,7 @@ def render_practice_page(out, *, key, page_title, crumbs, badges, heading_html, 
   <footer class="site-footer">
     <a href="{root}courses.html">← All courses</a>
     <span>Grayson Orr · Academy of Success</span>
-    <p class="legal">AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.</p>
+    {legal}
   </footer>
   <script src="{root}js/progress.js"></script>
 </body>

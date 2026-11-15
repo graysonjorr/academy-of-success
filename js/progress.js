@@ -57,7 +57,8 @@
       { name: "Discrete Probability Distributions", lessons: soon(3) },
       { name: "Normal Distribution", lessons: soon(3) },
       { name: "Confidence Intervals and Sample Size", lessons: soon(4) },
-      { name: "Hypothesis Testing", lessons: soon(4) },
+      { name: "Hypothesis Testing", lessons: [["maisa-8-1", 8, "Steps in Hypothesis Testing"], ["maisa-8-2", 8, "z Test for a Mean"],
+        ["maisa-8-3", 8, "t Test for a Mean"], ["maisa-8-4", 8, "z Test for a Proportion"]] },
       { num: 10, name: "Correlation and Regression", lessons: soon(2) }, // the outline has no Chapter 9
     ] },
   ];
