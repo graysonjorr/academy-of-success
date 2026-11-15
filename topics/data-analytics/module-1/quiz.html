@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 1 Quiz: Working with Data · Academy of Success</title>
+  <link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../../index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 19V13M12 19V5M19 19V9"/></svg></span><span class="brand-text"><span class="brand-name">Grayson Orr</span>Academy of Success</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <details class="nav-menu">
+          <summary>Available Courses</summary>
+          <div class="menu">
+            <a data-course="data-analytics" href="../../../topics/data-analytics/index.html">Data Analytics</a>
+            <a data-course="ap-statistics" href="../../../topics/ap-statistics/index.html">AP Statistics</a>
+            <a data-course="ap-physics" href="../../../topics/ap-physics/index.html">AP Physics 1</a>
+            <a data-course="ap-calculus" href="../../../topics/ap-calculus/index.html">AP Calculus</a>
+            <a data-course="ap-biology" href="../../../topics/ap-biology/index.html">AP Biology</a>
+            <a data-course="maisa-statistics" href="../../../topics/maisa-statistics/index.html">Maisa Statistics</a>
+            <a class="menu-all" href="../../../courses.html">Browse all courses →</a>
+          </div>
+        </details>
+        <a class="nav-link" href="../../../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <nav class="breadcrumb"><a href="../../../index.html">home</a> / <a href="../index.html">data analytics</a> / module 1 quiz</nav>
+
+    <section class="lesson-hero">
+      <div class="badges"><span class="badge level-beginner">Beginner</span><span class="badge">Module 1 quiz</span></div>
+      <h1>Module 1 quiz: <span class="gradient-text">Working with Data.</span></h1>
+      <p class="lede">Fifteen multiple-choice questions on the <a href="index.html">module notes</a> and all three lessons. Answer every question, then check your answers to see your score and why each answer is right. Retake it as often as you like.</p>
+      <div class="stats">
+        <div class="stat"><strong>15</strong><span>questions</span></div>
+        <div class="stat"><strong>~10</strong><span>minutes</span></div>
+        <div class="stat"><strong data-quiz-best>–</strong><span>your best score</span></div>
+      </div>
+    </section>
+
+    <form id="quiz" class="quiz" novalidate>
+      <div class="timeline" data-quiz-questions></div>
+      <div class="quiz-actions">
+        <button class="btn btn-primary" type="submit" data-quiz-submit>Check my answers</button>
+        <span class="muted" data-quiz-status aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section class="quiz-result" data-quiz-result hidden tabindex="-1" aria-live="polite">
+      <h2>Your score: <span data-quiz-score></span></h2>
+      <p data-quiz-message></p>
+      <p class="muted">Each question above now shows the right answer and why. Review the ones you missed, then try again.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-quiz-retry>Try again</button>
+        <a class="btn" href="index.html">Back to the notes</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="../index.html">← Data Analytics course</a>
+    <span>Grayson Orr · Academy of Success</span>
+  </footer>
+  <script src="../../../js/progress.js"></script>
+  <script>
+  (function () {
+    // Each question: prompt, options (HTML), answer (index of the right option), why, and where it was taught.
+    const QUESTIONS = [
+      { q: "What is the main goal of a data analyst?",
+        options: ["Make as many charts as possible", "Turn a question into a useful answer backed by data: an insight",
+                  "Collect as much data as possible", "Write the fastest possible code"],
+        answer: 1, from: "Notes §1",
+        why: "Charts, data and code are tools. The goal is insight: something true and useful that someone can act on." },
+      { q: "A table of NBA games has <strong>one row per player per game</strong>. What does counting its rows tell you?",
+        options: ["How many games were played", "How many players there are",
+                  "How many player-game appearances there are", "How many teams there are"],
+        answer: 2, from: "Notes §2",
+        why: "That's the table's grain. Each game appears once for every player in it, so counting rows counts appearances, not games. To count games, count the distinct game IDs." },
+      { q: "How should a column of US zip codes be stored?",
+        options: ["As text", "As whole numbers", "As decimals", "As dates"],
+        answer: 0, from: "Notes §3 · Lesson 1.1",
+        why: "You never do math with zip codes, and numbers drop leading zeros (<code>02134</code> becomes <code>2134</code>). In Lesson 1.1, pandas guessed wrong and loaded them as <code>float64</code> (<code>11238.0</code>)." },
+      { q: "In Lesson 1.1, <code>df.dtypes</code> listed <code>created_date</code> as <code>object</code>. What does that mean?",
+        options: ["The column is broken and should be deleted", "The column holds Python lists",
+                  "pandas already recognized it as a date", "pandas read it as text, so you convert it with <code>pd.to_datetime()</code> before using things like <code>.dt.hour</code>"],
+        answer: 3, from: "Lesson 1.1, Q3 and Q8",
+        why: "<code>object</code> almost always means text. A CSV doesn't remember types, so dates arrive as text until you convert them." },
+      { q: "Which line gives the 10 most common complaint types?",
+        options: ["<code>df[\"complaint_type\"].head(10)</code>", "<code>df[\"complaint_type\"].value_counts().head(10)</code>",
+                  "<code>df.sort_values(\"complaint_type\").head(10)</code>", "<code>df[\"complaint_type\"].unique()[:10]</code>"],
+        answer: 1, from: "Lesson 1.1, Q4",
+        why: "<code>value_counts()</code> counts every value, biggest first. <code>head(10)</code> on its own just shows the first 10 rows of the file, and sorting puts the types in alphabetical order." },
+      { q: "Which line keeps only residential noise complaints from Brooklyn?",
+        options: ["<code>df[df[\"borough\"] = \"BROOKLYN\" &amp; df[\"complaint_type\"] = \"Noise - Residential\"]</code>",
+                  "<code>df[(df[\"borough\"] == \"BROOKLYN\") and (df[\"complaint_type\"] == \"Noise - Residential\")]</code>",
+                  "<code>df[(df[\"borough\"] == \"BROOKLYN\") &amp; (df[\"complaint_type\"] == \"Noise - Residential\")]</code>",
+                  "<code>df[(df[\"borough\"] == \"Brooklyn\") &amp; (df[\"complaint_type\"] == \"Noise - Residential\")]</code>"],
+        answer: 2, from: "Lesson 1.1, Q6 and Q7",
+        why: "Use <code>==</code> to compare (a single <code>=</code> saves a value), <code>&amp;</code> to combine conditions in pandas (not <code>and</code>), and put each condition in parentheses. Text must match exactly: boroughs are stored in capitals, so <code>\"Brooklyn\"</code> finds 0 rows." },
+      { q: "In Lesson 1.1, the <strong>median</strong> time to close a complaint was about 17 hours, but the <strong>mean</strong> was about 348 hours. Why?",
+        options: ["A few complaints took months and pulled the mean up. The median is the middle value, so they don't move it.",
+                  "The mean was calculated wrong", "The median skips missing values but the mean doesn't",
+                  "The mean is always bigger than the median"],
+        answer: 0, from: "Lesson 1.1, Q9",
+        why: "A handful of very large values drag the mean toward them. The median only cares about the middle, which is why it's the better summary for lopsided data like wait times. (Both skip missing values in pandas.)" },
+      { q: "In MovieLens, 34 movies have the genres <code>(no genres listed)</code>, yet <code>movies.isna().sum()</code> reports 0 missing values. What's going on?",
+        options: ["Those movies really belong to a genre called \"(no genres listed)\"", "<code>.isna()</code> doesn't work on text columns",
+                  "Nothing. The data has no missing values.", "It's a missing value disguised as a real value, so <code>.isna()</code> can't see it. Replace it with <code>pd.NA</code>."],
+        answer: 3, from: "Notes §6 · Lesson 1.2, Q2",
+        why: "Real data hides missing values as \"N/A\", \"unknown\", \"-\", 0 or labels like this. Left in, it would show up as a genre of its own when you count genres." },
+      { q: "13 of 9,742 movies have no year. You want to count movies per decade. What's the best choice?",
+        options: ["Fill the blanks with the median year, 1999", "Leave those 13 out of this count and write that down in your cleaning log",
+                  "Fill the blanks with 0", "Delete the whole year column"],
+        answer: 1, from: "Notes §6 · Lesson 1.2, Q6",
+        why: "Filling with the median invents wrong years (Moonlight came out in 2016), and 0 is worse. Dropping 13 rows barely changes the answer. Whatever you choose, record it. With only 13, looking them up by hand would also be fine." },
+      { q: "Two rows in <code>movies</code> are both titled <em>Emma (1996)</em>, with different <code>movieId</code>s. What should you do first?",
+        options: ["Delete the second one, since duplicates are always mistakes", "Delete both",
+                  "Investigate, for example by comparing their IMDb IDs in <code>links</code>, before deciding", "Combine their ratings without checking"],
+        answer: 2, from: "Lesson 1.2, Q4",
+        why: "Same title doesn't mean same movie. Two different <em>Emma</em>s came out in 1996. Duplicates are a question to investigate, not a button to press." },
+      { q: "After <code>.str.split(\"|\")</code> and <code>.explode(\"genre\")</code>, <code>movie_genres</code> has 22,084 rows made from 9,742 movies. What does counting its rows count?",
+        options: ["Movie-genre pairs: each movie appears once for each of its genres", "Movies", "Genres", "Ratings"],
+        answer: 0, from: "Lesson 1.2, Q7",
+        why: "Exploding changed the grain from one row per movie to one row per movie per genre. To count movies, use the original <code>movies</code> table." },
+      { q: "Hundreds of movies in MovieLens have a perfect 5.0 average rating. Why isn't \"the best movie\" one of them?",
+        options: ["5.0 ratings are data errors", "pandas rounds averages up", "Older movies are always rated higher",
+                  "Most have just one rating. Averages of tiny groups are unreliable, so you require a minimum, such as 50 ratings."],
+        answer: 3, from: "Lesson 1.2, Q10",
+        why: "One person loving a movie isn't strong evidence. With at least 50 ratings, The Shawshank Redemption comes out on top at 4.43." },
+      { q: "In what order does the database actually <strong>run</strong> these parts of a SQL query?",
+        options: ["<code>SELECT</code> → <code>FROM</code> → <code>WHERE</code> → <code>GROUP BY</code>",
+                  "<code>FROM</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>SELECT</code>",
+                  "<code>WHERE</code> → <code>FROM</code> → <code>SELECT</code> → <code>GROUP BY</code>",
+                  "Exactly the order you write them in"],
+        answer: 1, from: "Notes §7",
+        why: "It finds the table, drops rows, makes groups, and only then picks and calculates columns. That's why a name you create in <code>SELECT</code> can't be used in <code>WHERE</code>." },
+      { q: "What does this query return?<pre><code>SELECT teamID, SUM(salary) AS payroll\nFROM Salaries\nWHERE yearID = 2016\nGROUP BY teamID;</code></pre>",
+        options: ["One row per team, with that team's total 2016 salaries", "One row per player, with their 2016 salary",
+                  "One row: the total of all 2016 salaries", "One row per team per season"],
+        answer: 0, from: "Lesson 1.3, Q3",
+        why: "<code>WHERE</code> keeps only 2016, <code>GROUP BY teamID</code> makes one group per team, and <code>SUM</code> adds up each group. The result is 30 rows, one per team." },
+      { q: "<code>orders</code> has 500 rows. After <code>JOIN customers ON orders.customer_id = customers.customer_id</code> you get 430 rows. What's the most likely reason?",
+        options: ["<code>JOIN</code> removes duplicate orders", "70 customers have no orders",
+                  "70 orders have a <code>customer_id</code> that isn't in <code>customers</code>, and a plain (inner) <code>JOIN</code> drops them", "SQL can only return 430 rows"],
+        answer: 2, from: "Notes §7 · Lesson 1.3",
+        why: "A plain <code>JOIN</code> keeps only rows that match on both sides. Use <code>LEFT JOIN</code> to keep every order, then look into why some don't match. Always compare row counts before and after a join." },
+    ];
+
+    const BEST_KEY = "aos-quiz:da-module-1";
+    const LETTERS = "ABCD";
+    const form = document.getElementById("quiz");
+    const list = form.querySelector("[data-quiz-questions]");
+    const status = form.querySelector("[data-quiz-status]");
+    const submit = form.querySelector("[data-quiz-submit]");
+    const result = document.querySelector("[data-quiz-result]");
+    const bestEl = document.querySelector("[data-quiz-best]");
+
+    function getBest() {
+      try { const v = localStorage.getItem(BEST_KEY); return v === null ? null : Number(v); } catch (e) { return null; }
+    }
+    function showBest() {
+      const best = getBest();
+      bestEl.textContent = best === null ? "–" : best + " / " + QUESTIONS.length;
+    }
+
+    // Options are shuffled on every load and retake, so answer positions can't be memorized.
+    // Each input's value is the option's original index; order[i] is the display order for question i.
+    let order = [];
+    function shuffled(n) {
+      const a = Array.from({ length: n }, (_, k) => k);
+      for (let k = n - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [a[k], a[r]] = [a[r], a[k]]; }
+      return a;
+    }
+
+    function render() {
+      order = QUESTIONS.map((item) => shuffled(item.options.length));
+      list.innerHTML = QUESTIONS.map((item, i) => `
+        <fieldset class="question quiz-question" id="q${i + 1}">
+          <legend class="question-head"><span class="q-num">Q${i + 1}</span><span class="quiz-prompt">${item.q}</span></legend>
+          <div class="quiz-options">
+            ${order[i].map((j, pos) => `
+              <label class="quiz-option" data-option="${j}">
+                <input type="radio" name="q${i}" value="${j}">
+                <span class="quiz-letter">${LETTERS[pos]}</span>
+                <span>${item.options[j]}</span>
+              </label>`).join("")}
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>`).join("");
+    }
+
+    function check(event) {
+      event.preventDefault();
+      const picks = QUESTIONS.map((_, i) => form.querySelector(`input[name="q${i}"]:checked`));
+      const missing = picks.map((p, i) => (p ? null : i)).filter((i) => i !== null);
+      list.querySelectorAll(".quiz-question").forEach((fs, i) => fs.classList.toggle("is-unanswered", missing.includes(i)));
+      if (missing.length) {
+        status.textContent = `Answer every question first. ${missing.length} left: ${missing.map((i) => "Q" + (i + 1)).join(", ")}.`;
+        document.getElementById("q" + (missing[0] + 1)).scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      let score = 0;
+      QUESTIONS.forEach((item, i) => {
+        const fs = document.getElementById("q" + (i + 1));
+        const chosen = Number(picks[i].value);
+        const right = chosen === item.answer;
+        if (right) score++;
+        fs.classList.add(right ? "is-right" : "is-wrong");
+        fs.querySelectorAll(".quiz-option").forEach((label) => {
+          const j = Number(label.dataset.option);
+          if (j === item.answer) label.classList.add("is-answer");
+          else if (j === chosen) label.classList.add("is-chosen-wrong");
+          label.querySelector("input").disabled = true;
+        });
+        const fb = fs.querySelector(".quiz-feedback");
+        fb.innerHTML = `<span class="label">${right ? "Correct" : "Answer: " + LETTERS[order[i].indexOf(item.answer)]}</span> ${item.why} <span class="quiz-from">Covered in: ${item.from}</span>`;
+        fb.hidden = false;
+      });
+      const best = getBest();
+      if (best === null || score > best) { try { localStorage.setItem(BEST_KEY, String(score)); } catch (e) {} }
+      showBest();
+      const pct = score / QUESTIONS.length;
+      document.querySelector("[data-quiz-score]").textContent = `${score} / ${QUESTIONS.length}`;
+      document.querySelector("[data-quiz-message]").textContent =
+        pct === 1 ? "A perfect score. You're ready for Module 2." :
+        pct >= 0.8 ? "Strong work. Read the explanations for any you missed, and you're ready for Module 2." :
+        pct >= 0.6 ? "A solid start. Revisit the sections listed under the questions you missed, then try again." :
+        "Worth another pass. Reread the notes sections listed under the questions you missed, then retake the quiz.";
+      status.textContent = "";
+      submit.hidden = true;
+      result.hidden = false;
+      result.focus();
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function retry() {
+      render();
+      submit.hidden = false;
+      result.hidden = true;
+      status.textContent = "";
+      window.scrollTo({ top: form.offsetTop - 20, behavior: "smooth" });
+    }
+
+    render();
+    showBest();
+    form.addEventListener("submit", check);
+    document.querySelector("[data-quiz-retry]").addEventListener("click", retry);
+  })();
+  </script>
+</body>
+</html>

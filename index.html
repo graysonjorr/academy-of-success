@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academy of Success</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 19V13M12 19V5M19 19V9"/></svg></span><span class="brand-text"><span class="brand-name">Grayson Orr</span>Academy of Success</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <details class="nav-menu">
+          <summary>Available Courses</summary>
+          <div class="menu">
+            <a data-course="data-analytics" href="topics/data-analytics/index.html">Data Analytics</a>
+            <a data-course="ap-statistics" href="topics/ap-statistics/index.html">AP Statistics</a>
+            <a data-course="ap-physics" href="topics/ap-physics/index.html">AP Physics 1</a>
+            <a data-course="ap-calculus" href="topics/ap-calculus/index.html">AP Calculus</a>
+            <a data-course="ap-biology" href="topics/ap-biology/index.html">AP Biology</a>
+            <a data-course="maisa-statistics" href="topics/maisa-statistics/index.html">Maisa Statistics</a>
+            <a class="menu-all" href="courses.html">Browse all courses →</a>
+          </div>
+        </details>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Our mission</div>
+        <h1>Free lessons for the <span class="gradient-text">journey to success.</span></h1>
+        <p class="lede">Academy of Success provides free educational material to help students on their journey to success. Every course here is free, with no sign-up and no ads, and it's built around doing the work yourself instead of just reading about it.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="courses.html">Browse available courses</a>
+          <a class="btn" href="about.html">Read the mission</a>
+        </div>
+      </div>
+
+      <aside class="progress-panel" data-progress-ring aria-label="Your progress">
+        <div class="ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="52"/><circle class="ring-fill" cx="60" cy="60" r="52"/></svg>
+          <div class="ring-label"><strong class="ring-count">0 / 0</strong><span>modules done</span></div>
+        </div>
+        <div class="ring-info">
+          <h3>Your progress</h3>
+          <p class="ring-lessons"></p>
+          <p class="note">Counts only the courses you've added. A module is done when every lesson in it is finished. Saved in this browser.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="my-courses">
+      <div class="section-head">
+        <h2>My Courses</h2>
+        <a href="courses.html">+ Add or remove courses</a>
+      </div>
+      <div class="my-courses" data-my-courses></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Grayson Orr · Academy of Success</span>
+    <span>Data from the <a href="https://sabr.org/lahman-database/">Lahman Baseball Database</a></span>
+    <p class="legal">AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.</p>
+  </footer>
+
+  <script src="js/progress.js"></script>
+</body>
+</html>

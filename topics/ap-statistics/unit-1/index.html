@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 1 Notes: Exploring One-Variable Data · Academy of Success</title>
+  <link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../../index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 19V13M12 19V5M19 19V9"/></svg></span><span class="brand-text"><span class="brand-name">Grayson Orr</span>Academy of Success</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <details class="nav-menu">
+          <summary>Available Courses</summary>
+          <div class="menu">
+            <a data-course="data-analytics" href="../../../topics/data-analytics/index.html">Data Analytics</a>
+            <a data-course="ap-statistics" href="../../../topics/ap-statistics/index.html">AP Statistics</a>
+            <a data-course="ap-physics" href="../../../topics/ap-physics/index.html">AP Physics 1</a>
+            <a data-course="ap-calculus" href="../../../topics/ap-calculus/index.html">AP Calculus</a>
+            <a data-course="ap-biology" href="../../../topics/ap-biology/index.html">AP Biology</a>
+            <a data-course="maisa-statistics" href="../../../topics/maisa-statistics/index.html">Maisa Statistics</a>
+            <a class="menu-all" href="../../../courses.html">Browse all courses →</a>
+          </div>
+        </details>
+        <a class="nav-link" href="../../../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <nav class="breadcrumb"><a href="../../../index.html">home</a> / <a href="../index.html">ap statistics</a> / unit 1 notes</nav>
+
+    <section class="lesson-hero">
+      <div class="badges"><span class="badge">AP Statistics</span><span class="badge">Unit 1 notes</span><span class="badge">15–23% of the exam</span></div>
+      <h1>Unit 1: <span class="gradient-text">Exploring One-Variable Data.</span></h1>
+      <p class="lede">Before you can draw conclusions from data, you have to describe it. These notes cover how to sort variables into types, how to graph each type, how to describe a distribution in words, how to measure its center and spread, how to spot outliers, how to compare groups, and how to use the normal distribution. Everything else in AP Statistics builds on this unit.</p>
+      <div class="stats">
+        <div class="stat"><strong>~60</strong><span>minutes</span></div>
+        <div class="stat"><strong>11</strong><span>sections</span></div>
+        <div class="stat"><strong>12</strong><span>check-yourself questions</span></div>
+      </div>
+    </section>
+
+    <nav class="jump" aria-label="Jump to section">
+      <a href="#what">1. What statistics is</a>
+      <a href="#variables">2. Variables</a>
+      <a href="#categorical">3. Categorical data</a>
+      <a href="#graphs">4. Graphing quantitative data</a>
+      <a href="#describe">5. Describing a distribution</a>
+      <a href="#center">6. Center</a>
+      <a href="#spread">7. Spread &amp; position</a>
+      <a href="#boxplots">8. Outliers &amp; boxplots</a>
+      <a href="#compare">9. Comparing groups</a>
+      <a href="#transform">10. Changing units</a>
+      <a href="#normal">11. Normal distributions</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#exam">Exam habits</a>
+      <a href="#check">Check yourself</a>
+      <a href="#glossary">Glossary</a>
+    </nav>
+
+    <div class="prose">
+
+      <!-- ------------------------------------------------------------------ 1 -->
+      <h2 id="what">1. What statistics is about</h2>
+      <p>If every student in your school slept exactly 8 hours a night, you'd never need statistics. You could ask one person and know the answer for everyone. Statistics exists because things <strong>vary</strong>: people sleep different amounts, phone batteries last different lengths of time, and the same experiment gives slightly different results each time you run it.</p>
+      <p class="pull">Statistics is the science of learning from data when there's variation.</p>
+      <p>Its job is to separate the patterns that are real from the ones that just happened by chance. In this unit you'll learn to describe the variation in a set of data. Later units ask whether a pattern you see in a sample is likely to be true of the larger group it came from.</p>
+
+      <h3>Individuals and variables</h3>
+      <p>Every dataset is built from two things:</p>
+      <ul>
+        <li><strong>Individuals</strong> (or cases) are the objects the data describes. They can be people, but they can also be cars, schools, days or batteries.</li>
+        <li><strong>Variables</strong> are the characteristics recorded for each individual. A variable can take different values for different individuals.</li>
+      </ul>
+      <p>In a spreadsheet, each row is one individual and each column is one variable. Suppose a survey asks 200 students how they get to school and how long it takes. The individuals are the 200 students. The variables are "how they get to school" and "commute time." We'll use this survey for most of the examples in these notes.</p>
+
+      <h3>The four steps of a statistical study</h3>
+      <ol>
+        <li><strong>Ask a question</strong> that data can answer, about a specific group. "How long do students at our school spend getting to school?"</li>
+        <li><strong>Collect data</strong> that fits the question. How you collect it matters a lot, and it's the subject of Unit 3.</li>
+        <li><strong>Analyze the data</strong> with graphs and numbers. That's this unit and Unit 2.</li>
+        <li><strong>Interpret the results</strong> in the context of the question. A number with no context isn't an answer.</li>
+      </ol>
+
+      <h3>A note on notation: samples and populations</h3>
+      <p>The <strong>population</strong> is the whole group you want to know about. A <strong>sample</strong> is the part of it you actually collect data from. A number that describes a sample is a <strong>statistic</strong>. A number that describes a population is a <strong>parameter</strong>. You'll mostly calculate statistics in this unit, but the symbols start appearing now, so learn them early:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Sample (statistic)</th><th>Population (parameter)</th></tr></thead>
+          <tbody>
+            <tr><td>Mean</td><td>x̄ ("x-bar")</td><td>μ ("mu")</td></tr>
+            <tr><td>Standard deviation</td><td><em>s</em> or <em>s<sub>x</sub></em></td><td>σ ("sigma")</td></tr>
+            <tr><td>Proportion</td><td>p̂ ("p-hat")</td><td><em>p</em></td></tr>
+            <tr><td>Size</td><td><em>n</em></td><td><em>N</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="check"><span class="label">Memory trick</span> <strong>S</strong>tatistics go with <strong>S</strong>amples; <strong>P</strong>arameters go with <strong>P</strong>opulations. Statistics usually use Roman letters (x̄, <em>s</em>), and parameters usually use Greek letters (μ, σ).</p>
+
+      <!-- ------------------------------------------------------------------ 2 -->
+      <h2 id="variables">2. Two kinds of variables</h2>
+      <p>The first thing to do with any variable is decide which kind it is, because that decides which graphs and numbers make sense.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Categorical (qualitative)</th><th>Quantitative (numerical)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Values are</strong></td><td>labels or groups</td><td>numbers that measure or count something</td></tr>
+            <tr><td><strong>Examples</strong></td><td>way to get to school, favorite sport, blood type, yes/no answers</td><td>commute time, height, number of siblings, test score</td></tr>
+            <tr><td><strong>Summarize with</strong></td><td>counts and percentages</td><td>mean, median, standard deviation, IQR…</td></tr>
+            <tr><td><strong>Graph with</strong></td><td>bar chart, pie chart</td><td>dotplot, stemplot, histogram, boxplot</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>The test: does an average make sense?</h3>
+      <p>Some categorical variables are recorded as numbers, which makes them easy to misclassify. Zip codes, jersey numbers, phone numbers and student ID numbers are all <strong>categorical</strong>: they're labels that happen to use digits. Ask yourself whether the average would mean anything. The average height of a team makes sense. The average jersey number doesn't.</p>
+
+      <h3>Discrete and continuous</h3>
+      <p>Quantitative variables come in two kinds:</p>
+      <ul>
+        <li><strong>Discrete</strong> variables have countable values with gaps between them, usually from counting: number of siblings (0, 1, 2…), number of goals scored.</li>
+        <li><strong>Continuous</strong> variables can take any value in a range, usually from measuring: time, height, weight. Commute time could be 14 minutes, 14.5 or 14.537. We usually round, but the variable itself is continuous.</li>
+      </ul>
+      <p>This difference matters most in Unit 4, where discrete and continuous random variables are handled differently.</p>
+
+      <!-- ------------------------------------------------------------------ 3 -->
+      <h2 id="categorical">3. Describing categorical data</h2>
+      <h3>Frequency tables</h3>
+      <p>For a categorical variable, count how many individuals fall in each category. That's a <strong>frequency table</strong>. Dividing each count by the total gives the <strong>relative frequency</strong>, the proportion or percentage in each category.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>How students get to school</th><th>Frequency (count)</th><th>Relative frequency</th></tr></thead>
+          <tbody>
+            <tr><td>Car</td><td>84</td><td>84/200 = 0.42 (42%)</td></tr>
+            <tr><td>Bus</td><td>56</td><td>0.28 (28%)</td></tr>
+            <tr><td>Walk</td><td>30</td><td>0.15 (15%)</td></tr>
+            <tr><td>Bike</td><td>18</td><td>0.09 (9%)</td></tr>
+            <tr><td>Other</td><td>12</td><td>0.06 (6%)</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>200</strong></td><td><strong>1.00 (100%)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Relative frequencies are what let you compare groups of different sizes. "84 students drive" means little without the total. "42% of students drive" can be compared with another school that surveyed 1,000 students.</p>
+
+      <h3>Bar charts and pie charts</h3>
+    </div>
+    <figure class="target">
+      <img src="img/transport.png" alt="Bar chart of how 200 students get to school: Car 84 (42%), Bus 56 (28%), Walk 30 (15%), Bike 18 (9%), Other 12 (6%). The car bar is highlighted in blue." loading="lazy">
+      <figcaption>A bar chart of the frequency table above (made-up survey data used throughout these notes).</figcaption>
+    </figure>
+    <div class="prose">
+      <p>A <strong>bar chart</strong> shows one bar per category, with heights equal to the counts or percentages. The bars are separated by gaps because the categories are separate groups. (Histograms, in section 4, have no gaps because their bars sit on a number line.) If the categories have no natural order, sorting the bars by height makes the chart easier to read.</p>
+      <p>A <strong>pie chart</strong> shows each category as a slice of a circle. It only works when the categories make up a whole that adds to 100%, with each individual in exactly one category. Bar charts are usually easier to read, because people compare lengths more accurately than angles.</p>
+
+      <h3>Watch for misleading graphs</h3>
+      <ul>
+        <li><strong>The vertical axis must start at zero</strong> on a bar chart. A bar's height stands for its count, so cutting off the bottom makes small differences look huge.</li>
+        <li><strong>Pictographs that scale both directions</strong> mislead. If a picture of a bus doubles in both height and width to show twice as many riders, its area is four times bigger, and that's what your eye notices.</li>
+        <li><strong>3D effects</strong> distort sizes, especially in pie charts, where the front slices look bigger.</li>
+      </ul>
+
+      <h3>Describing a categorical variable in words</h3>
+      <p>Name the most and least common categories and give their percentages, in context: "The most common way to get to school is by car (42% of students), followed by bus (28%). Only 6% use some other method." For categorical data there's no "shape" or "center" to describe: those ideas only make sense when the values are on a number line.</p>
+
+      <!-- ------------------------------------------------------------------ 4 -->
+      <h2 id="graphs">4. Graphing quantitative data</h2>
+      <p>The <strong>distribution</strong> of a variable tells you what values it takes and how often it takes each one. Graphs are the fastest way to see a distribution. For most of the rest of these notes we'll use the commute times of the 20 students in the survey who drive to school, in minutes, sorted from smallest to largest:</p>
+      <pre><code>5  8  10  10  12  12  14  15  15  15  18  20  20  22  25  25  30  35  40  65</code></pre>
+
+      <h3>Dotplots</h3>
+      <p>A <strong>dotplot</strong> puts one dot for each individual above a number line, stacking dots for repeated values. It shows every single data value, so it works best for small datasets.</p>
+    </div>
+    <figure class="target">
+      <img src="img/dot-hist.png" alt="Left: a dotplot of the 20 commute times, with most dots between 5 and 25 minutes, a few from 30 to 40, and one dot alone at 65. Right: a histogram of the same data with bins of width 10. Counts are 2, 9, 5, 2, 1, 0 and 1 for the bins 0–10 up to 60–70." loading="lazy">
+      <figcaption>The same 20 commute times, two ways. Both show most commutes are short, a long tail to the right, and one value far from the rest.</figcaption>
+    </figure>
+    <div class="prose">
+
+      <h3>Stemplots (stem-and-leaf plots)</h3>
+      <p>A <strong>stemplot</strong> splits each value into a <em>stem</em> (all but the last digit) and a <em>leaf</em> (the last digit). Write the stems in a column with a line to their right, then write each leaf next to its stem, in order. It looks like a histogram turned on its side, but you can still read off every value.</p>
+      <pre><code>0 | 5 8
+1 | 0 0 2 2 4 5 5 5 8
+2 | 0 0 2 5 5
+3 | 0 5
+4 | 0
+5 |
+6 | 5          Key: 1 | 4 = 14 minutes</code></pre>
+      <p>Three rules that cost points if you forget them:</p>
+      <ul>
+        <li><strong>Always include a key</strong> showing what a stem and leaf mean, with units. Without it, "1 | 4" could be 14, 1.4 or 140.</li>
+        <li><strong>Include empty stems</strong> (like 5 above). Skipping them hides the gap.</li>
+        <li><strong>Leaves are single digits.</strong> Round or truncate the data first if needed.</li>
+      </ul>
+      <p>If too many leaves pile onto a few stems, use <strong>split stems</strong>: write each stem twice, with leaves 0–4 on the first and 5–9 on the second. To compare two groups, use a <strong>back-to-back stemplot</strong>: one set of stems in the middle, one group's leaves going right and the other's going left.</p>
+
+      <h3>Histograms</h3>
+      <p>A <strong>histogram</strong> divides the number line into equal-width intervals called <strong>bins</strong> (or classes) and draws a bar for each one, with height equal to the count (or relative frequency) in that bin. Unlike a bar chart, the bars touch, because the bins cover a continuous number line.</p>
+      <ul>
+        <li><strong>Boundary values:</strong> agree on which bin a value on the edge belongs to. Usually a bin includes its left end, so a commute of exactly 10 minutes goes in the 10–20 bin, not 0–10.</li>
+        <li><strong>Bin width changes the picture.</strong> Too few bins hide the shape; too many make it jagged. Most datasets look best with about 5–20 bins.</li>
+        <li><strong>You lose the individual values.</strong> From the histogram above you know 9 students commute 10 to 20 minutes, but not their exact times. That's the trade-off for being able to graph large datasets.</li>
+        <li>Use a <strong>relative frequency histogram</strong> (percentages on the vertical axis) to compare groups of different sizes.</li>
+      </ul>
+
+      <h3>Cumulative relative frequency graphs</h3>
+      <p>A <strong>cumulative relative frequency graph</strong> (sometimes called an <em>ogive</em>, pronounced "OH-jive") plots, for each value, the fraction of the data that is below it. It always rises from 0 to 1 from left to right. It's the best graph for answering "what percent of values are below <em>x</em>?" or "what value is the <em>p</em>th percentile?"</p>
+    </div>
+    <figure class="target">
+      <img src="img/ogive.png" alt="A line rising from 0 at 0 minutes to 1.0 at 70 minutes, through 0.10 at 10, 0.55 at 20, 0.80 at 30, 0.90 at 40, 0.95 at 50 and 60. A dashed line from 0.80 on the vertical axis meets the curve above 30 minutes." loading="lazy">
+      <figcaption>Read across from 0.80 and down: 80% of these students commute less than 30 minutes, so 30 minutes is the 80th percentile.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>Steep parts of the graph are where lots of data is packed together (here, 10 to 20 minutes, where 45% of the students are). Flat parts are where there's little or no data (50 to 60 minutes, where there's none). Since the graph is drawn from bins, values you read off it are estimates.</p>
+
+      <!-- ------------------------------------------------------------------ 5 -->
+      <h2 id="describe">5. Describing a distribution: SOCS</h2>
+      <p>On the AP exam, "describe the distribution" has a specific meaning. You need four things, which you can remember as <strong>SOCS</strong>:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>What to say</th><th>Commute times by car</th></tr></thead>
+          <tbody>
+            <tr><td><strong>S</strong>hape</td><td>symmetric, skewed left or right, unimodal or bimodal, uniform</td><td>skewed right, single peak</td></tr>
+            <tr><td><strong>O</strong>utliers</td><td>any values that stand apart from the rest (and gaps or clusters)</td><td>65 minutes is a possible outlier; gap from 40 to 65</td></tr>
+            <tr><td><strong>C</strong>enter</td><td>a typical value: median or mean</td><td>median 16.5 minutes</td></tr>
+            <tr><td><strong>S</strong>pread</td><td>how much values vary: range, IQR or standard deviation</td><td>IQR 13 minutes (range 5 to 65)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="check"><span class="label">The rule that matters most</span> Always describe in <strong>context</strong>: name the variable and the units. "The distribution is skewed right with a median of 16.5" can lose credit. "The distribution of commute times for students who drive is skewed right, with a median of 16.5 <em>minutes</em>" earns it.</p>
+
+      <h3>Shape</h3>
+    </div>
+    <figure class="target">
+      <img src="img/shapes.png" alt="Four histograms. Roughly symmetric: a single peak in the middle with matching sides. Skewed right: a peak on the left with a long tail stretching right. Skewed left: a peak on the right with a long tail stretching left. Bimodal: two separate peaks." loading="lazy">
+      <figcaption>The four shapes you'll describe most often.</figcaption>
+    </figure>
+    <div class="prose">
+      <ul>
+        <li><strong>Symmetric:</strong> the left and right sides are roughly mirror images. Real data is never perfectly symmetric, so say "roughly" or "approximately" symmetric.</li>
+        <li><strong>Skewed right:</strong> the tail stretches to the <em>right</em>, toward larger values. The skew is named for the <strong>tail</strong>, not the peak. Incomes, house prices and commute times are usually skewed right: most values are modest, a few are very large, and nothing can go below zero.</li>
+        <li><strong>Skewed left:</strong> the tail stretches to the left, toward smaller values. Scores on an easy test often look like this: most students score high, and a few score much lower.</li>
+        <li><strong>Unimodal / bimodal:</strong> one clear peak, or two. Two peaks often mean two different groups are mixed together, like heights of a group of men and women, and it's worth asking what they are.</li>
+        <li><strong>Uniform:</strong> roughly flat, with all values about equally common, like rolls of a fair die.</li>
+      </ul>
+
+      <h3>Outliers, gaps and clusters</h3>
+      <p>An <strong>outlier</strong> is a value that falls well outside the overall pattern. Section 8 gives a rule for deciding exactly what counts. Also mention any <strong>gaps</strong> (empty stretches with no data) and <strong>clusters</strong> (groups of values bunched together). Never just delete an outlier: find out why it's there. It might be a typo, or it might be the most interesting value in the dataset. The 65-minute commute might be a student who lives far out of town, and that's real.</p>
+
+      <h3>A full description</h3>
+      <p class="check"><span class="label">Model answer</span> The distribution of commute times for the 20 students who drive is skewed right with a single peak between 10 and 20 minutes. There is a possible high outlier at 65 minutes, with a gap between 40 and 65. The median commute is 16.5 minutes, and the middle half of the commutes span an IQR of 13 minutes (from 12 to 25 minutes).</p>
+
+      <!-- ------------------------------------------------------------------ 6 -->
+      <h2 id="center">6. Measuring center: mean and median</h2>
+      <h3>The mean</h3>
+      <p>The <strong>mean</strong> is the ordinary average: add the values and divide by how many there are.</p>
+      <pre><code>x̄ = Σx / n        (Σ, "sigma", means "add them all up")
+
+x̄ = (5 + 8 + 10 + … + 40 + 65) / 20 = 416 / 20 = 20.8 minutes</code></pre>
+      <p>Think of the mean as the <strong>balance point</strong>: if the dotplot were a seesaw with equal weights for the dots, it would balance at the mean.</p>
+
+      <h3>The median</h3>
+      <p>The <strong>median</strong> is the middle value when the data is sorted: half the values are at or below it and half are at or above it.</p>
+      <ol>
+        <li>Sort the data from smallest to largest.</li>
+        <li>If <em>n</em> is odd, the median is the middle value, in position (<em>n</em> + 1)/2.</li>
+        <li>If <em>n</em> is even, there are two middle values; the median is their average.</li>
+      </ol>
+      <p>Our 20 commutes have an even count, so the median is the average of the 10th and 11th values: (15 + 18)/2 = <strong>16.5 minutes</strong>. A common slip is forgetting to sort first.</p>
+
+      <h3>Resistance: why they disagree</h3>
+      <p>The mean (20.8) is bigger than the median (16.5). That's the 65-minute commute at work. Watch what happens if we remove it:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>All 20 students</th><th>Without the 65</th><th>Change</th></tr></thead>
+          <tbody>
+            <tr><td>Mean</td><td>20.8</td><td>18.47</td><td>dropped 2.3 minutes</td></tr>
+            <tr><td>Median</td><td>16.5</td><td>15</td><td>dropped 1.5 minutes (one position)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The median only cares about which value is in the middle, not how far away the extreme values are. If the 65 had been 650, the median would still be 16.5, while the mean would jump to 50.05. A statistic that isn't strongly affected by extreme values is called <strong>resistant</strong>. The median is resistant; the mean is not.</p>
+
+      <h3>Mean vs median and shape</h3>
+      <p>The mean gets pulled toward the long tail:</p>
+      <ul>
+        <li><strong>Skewed right:</strong> mean usually <em>greater</em> than median.</li>
+        <li><strong>Skewed left:</strong> mean usually <em>less</em> than median.</li>
+        <li><strong>Roughly symmetric:</strong> mean and median are close.</li>
+      </ul>
+      <p>This is a rule of thumb, not a law: it can fail, especially for discrete data. Use it to check yourself, not to prove a shape. The practical rule: <strong>use the median (and IQR) for skewed data or data with outliers; use the mean (and standard deviation) for roughly symmetric data without outliers.</strong></p>
+      <p class="check"><span class="label">Exam favorite</span> "A newspaper reports average home prices using the median, not the mean. Why?" Because home prices are skewed right by a few very expensive homes, which pull the mean up. The median is resistant, so it better represents a typical home.</p>
+
+      <!-- ------------------------------------------------------------------ 7 -->
+      <h2 id="spread">7. Measuring spread and position</h2>
+      <p>Two classes can have the same average test score while one has everyone between 75 and 85 and the other has scores from 30 to 100. Center alone isn't enough: you need to know how spread out the data is.</p>
+
+      <h3>Range</h3>
+      <p><strong>Range = maximum − minimum.</strong> For the commutes, 65 − 5 = 60 minutes. Simple, but it only uses the two most extreme values, so a single outlier changes it completely. It's not resistant. Note that the range is a single number (60 minutes), not an interval ("5 to 65").</p>
+
+      <h3>Quartiles and the IQR</h3>
+      <p>The <strong>quartiles</strong> split the sorted data into four parts with about a quarter of the values in each:</p>
+      <ul>
+        <li><strong>Q1</strong> (first quartile) is the median of the lower half of the data.</li>
+        <li><strong>Q3</strong> (third quartile) is the median of the upper half.</li>
+        <li>When <em>n</em> is odd, leave the overall median out of both halves. (This is the method the TI-84 uses.)</li>
+      </ul>
+      <pre><code>lower half: 5  8  10  10  [12  12]  14  15  15  15     Q1 = (12 + 12)/2 = 12
+upper half: 18  20  20  22  [25  25]  30  35  40  65   Q3 = (25 + 25)/2 = 25
+
+IQR = Q3 − Q1 = 25 − 12 = 13 minutes</code></pre>
+      <p>The <strong>interquartile range (IQR)</strong> is the spread of the middle half of the data. It ignores the top and bottom quarters, so it's resistant to outliers. Interpret it like this: <em>"The middle 50% of commute times for students who drive span 13 minutes."</em></p>
+
+      <h3>Standard deviation</h3>
+      <p>The <strong>standard deviation</strong> measures the typical distance of the values from the mean. It's the measure of spread used most in later units, so it's worth understanding how it's built:</p>
+      <ol>
+        <li>Find each value's <strong>deviation</strong> from the mean: <em>x</em> − x̄. (The 65-minute commute has deviation 65 − 20.8 = 44.2.)</li>
+        <li><strong>Square</strong> each deviation, so negative and positive deviations don't cancel out.</li>
+        <li><strong>Add</strong> the squares and divide by <strong><em>n</em> − 1</strong>. The result is the <strong>variance</strong>, <em>s</em><sup>2</sup>.</li>
+        <li>Take the <strong>square root</strong> to get back to the original units. That's the standard deviation, <em>s</em>.</li>
+      </ol>
+      <pre><code>s = √( Σ(x − x̄)² / (n − 1) )
+
+For the commutes: s ≈ 13.77 minutes</code></pre>
+      <p>You'll almost always let your calculator do this (it's <em>Sx</em> in 1-Var Stats; see the <a href="#calculator">calculator section</a>), but you must be able to <strong>interpret</strong> it. The sentence AP readers look for:</p>
+      <p class="check"><span class="label">Interpret <em>s</em></span> "The commute times of these students typically vary from the mean of 20.8 minutes by about 13.77 minutes."</p>
+      <p>Properties to know:</p>
+      <ul>
+        <li><em>s</em> ≥ 0 always. <em>s</em> = 0 only when every value is identical.</li>
+        <li><em>s</em> has the same units as the data. (The variance is in squared units, like "minutes squared," which is why we usually report <em>s</em> instead.)</li>
+        <li><em>s</em> is <strong>not resistant</strong>: squaring makes big deviations count even more. Without the 65-minute commute, <em>s</em> drops from 13.77 to 9.27 minutes, while the IQR stays at 13.</li>
+        <li>Why <em>n</em> − 1 instead of <em>n</em>? Dividing by <em>n</em> − 1 makes the sample standard deviation a better estimate of the population's. You don't need the proof for the exam.</li>
+      </ul>
+
+      <h3>Which measures to report</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Distribution is…</th><th>Center</th><th>Spread</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>roughly symmetric, no outliers</td><td>mean</td><td>standard deviation</td><td>uses every value; needed for normal calculations</td></tr>
+            <tr><td>skewed, or has outliers</td><td>median</td><td>IQR</td><td>resistant to the tail and the outliers</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Keep them paired: mean with standard deviation, median with IQR.</p>
+
+      <h3>Percentiles</h3>
+      <p>The <strong><em>p</em>th percentile</strong> is the value with <em>p</em>% of the data at or below it. In the commute data, 14 of the 20 values are 22 minutes or less, so a 22-minute commute is at the 14/20 = <strong>70th percentile</strong>. The median is the 50th percentile, Q1 is roughly the 25th and Q3 roughly the 75th.</p>
+      <p>Be careful with wording: being at the 70th percentile does <em>not</em> mean you scored 70%. It means you did as well as or better than 70% of the group.</p>
+
+      <!-- ------------------------------------------------------------------ 8 -->
+      <h2 id="boxplots">8. Outliers and boxplots</h2>
+      <h3>The 1.5 × IQR rule</h3>
+      <p>"Looks far from the rest" isn't a rule. The AP exam uses this one. A value is an <strong>outlier</strong> if it falls more than 1.5 IQRs beyond the quartiles:</p>
+      <pre><code>low outlier:   x &lt; Q1 − 1.5 × IQR
+high outlier:  x &gt; Q3 + 1.5 × IQR</code></pre>
+      <p>For the commutes, 1.5 × IQR = 1.5 × 13 = 19.5:</p>
+      <ul>
+        <li>Lower fence: 12 − 19.5 = −7.5. No commute is below that (it can't even be negative), so there are no low outliers.</li>
+        <li>Upper fence: 25 + 19.5 = 44.5. The 65-minute commute is above it, so <strong>65 is an outlier</strong>. The 40-minute commute is not.</li>
+      </ul>
+      <p class="check"><span class="label">Show your work</span> On the exam, "65 is an outlier" alone earns little. Show the calculation: <em>"Q3 + 1.5(IQR) = 25 + 1.5(13) = 44.5. Since 65 &gt; 44.5, the 65-minute commute is an outlier."</em></p>
+      <p>A second rule, used when the data is roughly symmetric and you're working with the mean: a value more than <strong>2 standard deviations</strong> from the mean is unusual. The 1.5 × IQR rule is the default unless a question says otherwise.</p>
+
+      <h3>The five-number summary and boxplots</h3>
+      <p>The <strong>five-number summary</strong> is minimum, Q1, median, Q3, maximum. For the commutes: <strong>5, 12, 16.5, 25, 65</strong>. A <strong>boxplot</strong> draws it:</p>
+    </div>
+    <figure class="target">
+      <img src="img/boxplot.png" alt="A horizontal boxplot of commute times. The box runs from Q1 = 12 to Q3 = 25 with a line at the median, 16.5. The left whisker goes to the minimum, 5. The right whisker stops at 40, the largest value that is not an outlier. A dotted line marks the upper fence at 44.5, and a single open circle at 65 marks the outlier." loading="lazy">
+      <figcaption>A modified boxplot: the whisker stops at the largest value that isn't an outlier, and the outlier gets its own mark.</figcaption>
+    </figure>
+    <div class="prose">
+      <ol>
+        <li>Draw and label a number line, with units.</li>
+        <li>Draw a <strong>box</strong> from Q1 to Q3, with a line at the median.</li>
+        <li>Identify outliers with the 1.5 × IQR rule.</li>
+        <li>Draw <strong>whiskers</strong> from the box out to the smallest and largest values that are <em>not</em> outliers.</li>
+        <li>Mark each outlier with its own dot or asterisk.</li>
+      </ol>
+      <p>Always draw this <strong>modified boxplot</strong> on the AP exam. In the version without outlier marks, the whisker would reach 65, and the outlier would be hidden inside it.</p>
+
+      <h3>Reading a boxplot</h3>
+      <ul>
+        <li>Each of the four sections (left whisker, left part of the box, right part of the box, right whisker) holds about <strong>25%</strong> of the data. A longer section means those values are more <em>spread out</em>, not that there are more of them. This is the most commonly misread part of a boxplot.</li>
+        <li>The <strong>length of the box</strong> is the IQR.</li>
+        <li><strong>Skew:</strong> if the right whisker and the right part of the box are longer, the distribution is skewed right. Here, Q3 is 8.5 minutes above the median but Q1 is only 4.5 below it, and the right whisker is much longer: skewed right.</li>
+        <li>A boxplot <strong>hides detail</strong>: you can't see clusters, gaps or two peaks, and you don't know <em>n</em>. A bimodal distribution can produce an ordinary-looking box. When you have the raw data, look at a dotplot or histogram as well.</li>
+      </ul>
+
+      <!-- ------------------------------------------------------------------ 9 -->
+      <h2 id="compare">9. Comparing distributions</h2>
+      <p>Many AP questions ask you to compare two or more groups. Graph them on the <strong>same scale</strong>, with parallel boxplots, back-to-back stemplots, or dotplots stacked over one shared number line. Here are the commute times for 20 students who take the bus, next to the drivers:</p>
+    </div>
+    <figure class="target">
+      <img src="img/compare.png" alt="Two boxplots on the same axis. Car: whiskers 5 to 40, box 12 to 25, median 16.5, outlier at 65. Bus: whiskers 18 to 40, box 24.5 to 31.5, median 28, no outliers." loading="lazy">
+      <figcaption>Parallel boxplots: the same number line for both groups makes the comparison fair.</figcaption>
+    </figure>
+    <div class="prose">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>n</th><th>Min</th><th>Q1</th><th>Median</th><th>Q3</th><th>Max</th><th>IQR</th><th>Mean</th><th>SD</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Car</strong></td><td>20</td><td>5</td><td>12</td><td>16.5</td><td>25</td><td>65</td><td>13</td><td>20.8</td><td>13.77</td></tr>
+            <tr><td><strong>Bus</strong></td><td>20</td><td>18</td><td>24.5</td><td>28</td><td>31.5</td><td>40</td><td>7</td><td>28.1</td><td>5.52</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Use SOCS again, with two rules on top:</p>
+      <ul>
+        <li><strong>Use comparison words:</strong> "greater than," "less than," "about the same as," "more variable." Listing each group's numbers separately ("car's median is 16.5, bus's median is 28") is <em>not</em> a comparison and won't earn full credit.</li>
+        <li><strong>Address all four parts</strong> of SOCS, in context.</li>
+      </ul>
+      <p class="check"><span class="label">Model answer</span> <strong>Shape:</strong> The distribution of commute times for drivers is skewed right, while the distribution for bus riders is roughly symmetric. <strong>Outliers:</strong> Drivers have a high outlier at 65 minutes; bus riders have no outliers. <strong>Center:</strong> The median commute for bus riders (28 minutes) is greater than for drivers (16.5 minutes). <strong>Spread:</strong> Commute times for drivers are more variable than for bus riders (IQR of 13 vs 7 minutes; range of 60 vs 22 minutes).</p>
+      <p>Notice the medians and IQRs are used for both groups. Since one group is skewed with an outlier, resistant measures give the fairer comparison, and comparing the same measure for each group keeps it consistent.</p>
+
+      <!-- ----------------------------------------------------------------- 10 -->
+      <h2 id="transform">10. Changing units: linear transformations</h2>
+      <p>Sometimes you change every value in a dataset the same way: converting minutes to hours, Celsius to Fahrenheit, or adding 5 points to everyone's test score. Here's what happens to the summary statistics:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>If you…</th><th>Measures of center and position<br><span class="muted">(mean, median, quartiles, percentiles, min, max)</span></th><th>Measures of spread<br><span class="muted">(range, IQR, standard deviation)</span></th><th>Shape</th></tr></thead>
+          <tbody>
+            <tr><td><strong>add or subtract</strong> a constant <em>a</em></td><td>add or subtract <em>a</em></td><td><strong>no change</strong></td><td>no change</td></tr>
+            <tr><td><strong>multiply or divide</strong> by a positive constant <em>b</em></td><td>multiply or divide by <em>b</em></td><td>multiply or divide by <em>b</em></td><td>no change</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The reason adding doesn't change spread: if every value slides 5 to the right, the whole distribution moves, but the distances between values stay the same.</p>
+      <ul>
+        <li>If a road closure added 5 minutes to every driver's commute: mean 20.8 → 25.8, median 16.5 → 21.5, but IQR stays 13 and <em>s</em> stays 13.77 minutes.</li>
+        <li>Converting to hours (divide by 60): mean 20.8 → 0.347 hours, <em>s</em> 13.77 → 0.23 hours, IQR 13 → 0.217 hours.</li>
+        <li>Both at once, as in °F = 1.8(°C) + 32: multiply first, then add. A mean of 20°C becomes 1.8(20) + 32 = 68°F. A standard deviation of 5°C becomes 1.8(5) = 9°F (the + 32 doesn't affect spread).</li>
+      </ul>
+      <p>The variance gets multiplied by <em>b</em><sup>2</sup>, since it's the square of the standard deviation. These same rules come back in Unit 4 for random variables.</p>
+
+      <!-- ----------------------------------------------------------------- 11 -->
+      <h2 id="normal">11. Normal distributions</h2>
+      <h3>Density curves</h3>
+      <p>As a histogram gets more data and narrower bins, its outline smooths into a curve. A <strong>density curve</strong> is a smooth curve that models a distribution. It's always on or above the horizontal axis, and the <strong>total area under it is exactly 1</strong>. The area under the curve over any interval is the proportion of values in that interval. That's the key idea: <strong>area = proportion</strong>.</p>
+
+      <h3>The normal distribution</h3>
+      <p>The most important density curves are the <strong>normal curves</strong>: symmetric, single-peaked and bell-shaped. Many real variables are approximately normal: heights of adults of one sex, measurement errors, standardized test scores, and the weights of products filled by a machine. Even more importantly, the sampling distributions in Units 5 to 9 are often approximately normal, which is why this matters so much.</p>
+      <p>A normal distribution is completely described by two numbers: its mean μ and standard deviation σ. We write <strong>N(μ, σ)</strong>. The mean sits at the center of the bell; the standard deviation is the distance from the center to the points where the curve changes from bending downward to bending upward (the inflection points).</p>
+      <p>Our running example: suppose the battery life of a phone model is approximately normal with mean 14 hours and standard deviation 1.5 hours: <strong>N(14, 1.5)</strong>.</p>
+
+      <h3>The empirical rule (68–95–99.7)</h3>
+      <p>In <em>any</em> normal distribution:</p>
+      <ul>
+        <li>About <strong>68%</strong> of values fall within <strong>1</strong> standard deviation of the mean.</li>
+        <li>About <strong>95%</strong> fall within <strong>2</strong> standard deviations.</li>
+        <li>About <strong>99.7%</strong> fall within <strong>3</strong> standard deviations.</li>
+      </ul>
+    </div>
+    <figure class="target">
+      <img src="img/empirical.png" alt="A normal curve centered at 14 hours with the axis marked at 9.5, 11, 12.5, 14, 15.5, 17 and 18.5 hours (minus 3 through plus 3 standard deviations). Shaded bands show 68% within 12.5 to 15.5, 95% within 11 to 17, and 99.7% within 9.5 to 18.5." loading="lazy">
+      <figcaption>The empirical rule for battery life ~ N(14, 1.5). Always sketch and label a curve like this before calculating.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>Since the curve is symmetric, you can split these percentages in half. 68% within 1 SD means 34% between the mean and +1 SD; 95% within 2 SD means 47.5% between the mean and +2 SD. That lets you answer questions like:</p>
+      <ul>
+        <li><strong>What percent of phones last more than 17 hours?</strong> 17 is 2 SD above the mean. 95% are within 2 SD, so 5% are outside, split equally between the two tails: <strong>2.5%</strong>.</li>
+        <li><strong>What percent last between 11 and 15.5 hours?</strong> 11 is −2 SD and 15.5 is +1 SD. That's 47.5% + 34% = <strong>81.5%</strong>.</li>
+      </ul>
+      <p>The empirical rule only applies to (approximately) normal distributions. Don't use it on skewed data like the commute times.</p>
+
+      <h3>z-scores: how unusual is a value?</h3>
+      <p>A <strong>z-score</strong> (or standardized score) tells you how many standard deviations a value is from the mean, and in which direction:</p>
+      <pre><code>z = (value − mean) / standard deviation</code></pre>
+      <ul>
+        <li>Positive <em>z</em>: above the mean. Negative <em>z</em>: below the mean. <em>z</em> = 0: exactly at the mean.</li>
+        <li>A battery lasting 16 hours has <em>z</em> = (16 − 14)/1.5 = 1.33. Interpret it: <em>"This battery's life is 1.33 standard deviations above the mean battery life."</em></li>
+      </ul>
+      <p>z-scores let you compare values measured on different scales. Ana scored 85 on a history test where the class mean was 76 with SD 6, and 92 on a math test where the mean was 88 with SD 4. Which was the better performance?</p>
+      <pre><code>History: z = (85 − 76) / 6 = 1.5
+Math:    z = (92 − 88) / 4 = 1.0</code></pre>
+      <p>Her math score is higher, but her history score is <em>relatively</em> better: 1.5 standard deviations above her class's mean, compared with 1.0 for math.</p>
+      <p>z-scores work for any distribution, not just normal ones. Converting every value to a z-score is a linear transformation (subtract the mean, divide by the SD), so by section 10 the new mean is 0, the new SD is 1, and the <strong>shape doesn't change</strong>. Standardizing a skewed distribution gives a skewed distribution of z-scores. If the original distribution is normal, the z-scores follow the <strong>standard normal distribution</strong>, N(0, 1).</p>
+
+      <h3>Normal calculations: finding areas</h3>
+      <p>For values that aren't exactly 1, 2 or 3 SD from the mean, use your calculator (or a standard normal table) to find the area. Follow these four steps every time, because they're also how an AP question is scored:</p>
+      <ol>
+        <li><strong>Draw and label</strong> a normal curve: mean in the middle, the value(s) you care about marked, the area you want shaded.</li>
+        <li><strong>Name the distribution and the area</strong>: "Let X = battery life. X ~ N(14, 1.5). Find P(X &gt; 16)."</li>
+        <li><strong>Calculate</strong>, showing a z-score or a labeled calculator command.</li>
+        <li><strong>Answer in context.</strong></li>
+      </ol>
+    </div>
+    <figure class="target">
+      <img src="img/normal-area.png" alt="Left: a normal curve centered at 14 with the area to the right of 16 shaded, labeled area = 0.0912, z = 1.33. Right: a normal curve centered at 14 with the area to the left of 12.08 shaded, labeled area = 0.10." loading="lazy">
+      <figcaption>The two kinds of normal problems: you know the value and want the area (left), or you know the area and want the value (right).</figcaption>
+    </figure>
+    <div class="prose">
+      <p><strong>Example 1: value → area.</strong> What proportion of phones last more than 16 hours?</p>
+      <pre><code>z = (16 − 14) / 1.5 = 1.33
+P(X &gt; 16) = P(Z &gt; 1.33) ≈ 0.0912
+Calculator: normalcdf(lower: 16, upper: 1E99, μ: 14, σ: 1.5) = 0.0912</code></pre>
+      <p>About <strong>9.1%</strong> of phones of this model have a battery life longer than 16 hours.</p>
+      <p><strong>Example 2: area between two values.</strong> What proportion last between 12 and 15 hours?</p>
+      <pre><code>z = (12 − 14) / 1.5 = −1.33   and   z = (15 − 14) / 1.5 = 0.67
+Calculator: normalcdf(lower: 12, upper: 15, μ: 14, σ: 1.5) = 0.6563</code></pre>
+      <p>About <strong>65.6%</strong> of these phones last between 12 and 15 hours.</p>
+      <p>Because the area under a density curve over a single point is zero, P(X &gt; 16) and P(X ≥ 16) are the same for a normal distribution. You don't need to worry about "greater than" vs "greater than or equal to" here. (You will for discrete variables in Unit 4.)</p>
+
+      <h3>Normal calculations: finding values</h3>
+      <p>Going backwards, you know an area (a percentile) and want the value.</p>
+      <p><strong>Example 3: area → value.</strong> The manufacturer wants to say "90% of our batteries last at least ___ hours." What's the cutoff? The value with 90% above it has 10% below it, so it's the 10th percentile.</p>
+      <pre><code>Calculator: invNorm(area: 0.10, μ: 14, σ: 1.5) = 12.08
+Or by hand: invNorm(0.10) gives z = −1.28, then
+            x = mean + z × SD = 14 + (−1.28)(1.5) = 12.08</code></pre>
+      <p>90% of these batteries last at least <strong>12.08 hours</strong>. Watch the direction: <code>invNorm</code> always takes the area to the <strong>left</strong> of the value. For "the top 5%," enter 0.95, not 0.05.</p>
+
+      <h3>Is the data actually normal?</h3>
+      <p>Normal calculations are only valid when the distribution is approximately normal. Don't assume it. With real data, check:</p>
+      <ul>
+        <li><strong>Graph it.</strong> A dotplot, stemplot or histogram should be roughly symmetric and single-peaked, with no strong skew or outliers.</li>
+        <li><strong>Check the empirical rule.</strong> Are roughly 68% of the values within 1 SD of the mean, and 95% within 2 SD?</li>
+        <li><strong>Normal probability plot</strong> (also called a QQ plot). It plots each value against the z-score you'd expect if the data were normal. If the points fall close to a <strong>straight line</strong>, the data is approximately normal. A curved pattern means skew, and individual points far off the line suggest outliers.</li>
+      </ul>
+      <p>The commute data fails these checks: it's skewed right with an outlier, and the mean (20.8) minus one SD (13.77) is 7.03 minutes, while the mean minus two SD would be a negative commute time. Normal calculations would give nonsense answers for it.</p>
+
+      <!-- ------------------------------------------------------- calculator -->
+      <h2 id="calculator">Calculator reference (TI-83/84)</h2>
+      <p>You may use a graphing calculator on the whole AP exam. These are the commands for this unit:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>To…</th><th>Do this</th></tr></thead>
+          <tbody>
+            <tr><td>Enter data</td><td><code>STAT</code> → <code>1:Edit</code>, type the values into L1</td></tr>
+            <tr><td>Get all the summary statistics</td><td><code>STAT</code> → <code>CALC</code> → <code>1:1-Var Stats</code>, List: L1. Gives x̄, Σx, <em>Sx</em> (the sample SD you want), σx, n, minX, Q1, Med, Q3, maxX</td></tr>
+            <tr><td>Draw a histogram or boxplot</td><td><code>2nd</code> <code>Y=</code> (STAT PLOT) → turn Plot1 on, pick the type (the second boxplot icon is the modified one that shows outliers), then <code>ZOOM</code> → <code>9:ZoomStat</code></td></tr>
+            <tr><td>Area under a normal curve</td><td><code>2nd</code> <code>VARS</code> (DISTR) → <code>2:normalcdf(</code> lower, upper, μ, σ. Use <code>-1E99</code> or <code>1E99</code> for "no lower / upper limit"</td></tr>
+            <tr><td>Value from an area</td><td><code>2nd</code> <code>VARS</code> → <code>3:invNorm(</code> area to the <strong>left</strong>, μ, σ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="check"><span class="label">Sx vs σx</span> 1-Var Stats shows two standard deviations. <strong><em>Sx</em></strong> divides by <em>n</em> − 1 and is the one for sample data, which is almost always what you have. σx divides by <em>n</em> and is only for when your data is the entire population.</p>
+
+      <!-- ------------------------------------------------------------- exam -->
+      <h2 id="exam">Exam habits for Unit 1</h2>
+      <p>Most lost points in this unit aren't from wrong math. They're from incomplete communication. On free-response questions:</p>
+      <ul>
+        <li><strong>Context, every time.</strong> Name the variable and the units in every description, comparison and interpretation.</li>
+        <li><strong>"Describe" means SOCS.</strong> Shape, outliers, center and spread. Leaving one out loses credit.</li>
+        <li><strong>"Compare" means comparison words.</strong> "Greater than," "less variable than," not two separate lists.</li>
+        <li><strong>Justify outliers</strong> with the 1.5 × IQR calculation, not "it looks far away."</li>
+        <li><strong>Calculator syntax alone isn't work.</strong> <code>normalcdf(16, 1E99, 14, 1.5)</code> by itself may not earn credit. Label the parameters (lower = 16, upper = ∞, μ = 14, σ = 1.5), or show the z-score and a labeled sketch. Name the distribution: "X ~ N(14, 1.5)."</li>
+        <li><strong>Label graphs.</strong> Axis labels with units, a key on stemplots, a title or group labels on parallel boxplots.</li>
+        <li><strong>Interpret, don't just calculate.</strong> When asked to interpret a standard deviation, a z-score or a percentile, use the template sentences from these notes.</li>
+        <li><strong>Avoid jargon you can't back up.</strong> "Normal" means a specific bell-shaped distribution, not "typical." Don't say a distribution is "normal" when you mean "symmetric."</li>
+      </ul>
+
+      <!-- ------------------------------------------------------------- check -->
+      <h2 id="check">Check yourself</h2>
+      <p class="muted">Answer each one in your head (or on paper) before opening it.</p>
+
+      <details><summary>1. A survey records each student's grade level (9, 10, 11 or 12), GPA, number of AP classes, and phone carrier. Classify each variable.</summary>
+        <p><strong>Grade level</strong> is usually treated as categorical (it groups students, though you could argue it's discrete quantitative). <strong>GPA</strong> is quantitative (continuous). <strong>Number of AP classes</strong> is quantitative (discrete: it's a count). <strong>Phone carrier</strong> is categorical.</p></details>
+
+      <details><summary>2. A histogram of household incomes in a city has a peak on the left and a long tail to the right. Which is likely larger: the mean or the median? Which should you report?</summary>
+        <p>The distribution is skewed right, so the mean is likely larger than the median: the few very high incomes pull the mean up. Report the median (and IQR), since they're resistant to the skew and better represent a typical household.</p></details>
+
+      <details><summary>3. Find the median and the IQR of: 3, 7, 8, 12, 13, 14, 18, 21, 23.</summary>
+        <p>The data is sorted and <em>n</em> = 9 (odd), so the median is the 5th value, <strong>13</strong>. Leaving it out, the lower half is 3, 7, 8, 12, so Q1 = (7 + 8)/2 = 7.5. The upper half is 14, 18, 21, 23, so Q3 = (18 + 21)/2 = 19.5. <strong>IQR = 19.5 − 7.5 = 12.</strong></p></details>
+
+      <details><summary>4. Using question 3, would a value of 40 be an outlier? Would 38?</summary>
+        <p>1.5 × IQR = 1.5 × 12 = 18. Upper fence = Q3 + 18 = 19.5 + 18 = 37.5. Both 40 and 38 are greater than 37.5, so both would be outliers. (Adding a value would change the quartiles slightly, but the question asks about the fence for the current data.)</p></details>
+
+      <details><summary>5. On a boxplot, the left whisker is much longer than the right whisker. A classmate says "more students are in the left whisker." Are they right?</summary>
+        <p>No. Each whisker holds about 25% of the data. A longer whisker means those values are more spread out, not that there are more of them. A long left whisker (with the median closer to Q3) suggests the distribution is skewed left.</p></details>
+
+      <details><summary>6. Every student's test score is multiplied by 1.1 and then increased by 5 points. Originally the mean was 70 and the standard deviation 8. What are the new mean and standard deviation?</summary>
+        <p>New mean = 1.1(70) + 5 = <strong>82</strong>. New SD = 1.1(8) = <strong>8.8</strong>. Adding 5 shifts every value but doesn't change the spread; multiplying by 1.1 scales both.</p></details>
+
+      <details><summary>7. A dataset has standard deviation 0. What do you know about it?</summary>
+        <p>Every value in the dataset is the same. There's no spread at all, so every deviation from the mean is zero.</p></details>
+
+      <details><summary>8. Jordan ran a mile in 6.2 minutes (team mean 7.0, SD 0.4). Sam scored 31 points in a game (team mean 24, SD 5). Who did better relative to their team?</summary>
+        <p>Jordan: <em>z</em> = (6.2 − 7.0)/0.4 = −2.0. For running, a lower time is better, so Jordan was 2 standard deviations faster than the team mean. Sam: <em>z</em> = (31 − 24)/5 = 1.4. Jordan's performance is more exceptional (2.0 SDs in the good direction vs 1.4). Always think about which direction counts as "better."</p></details>
+
+      <details><summary>9. Heights of adult women in a country are approximately N(64.5, 2.5) inches. Using the empirical rule, about what percent are taller than 67 inches?</summary>
+        <p>67 = 64.5 + 2.5, exactly 1 SD above the mean. 68% are within 1 SD, so 32% are outside, half of them above: about <strong>16%</strong>.</p></details>
+
+      <details><summary>10. Using the same heights, what proportion of women are taller than 70 inches?</summary>
+        <p><em>z</em> = (70 − 64.5)/2.5 = 2.2. P(X &gt; 70) = P(Z &gt; 2.2) ≈ <strong>0.0139</strong> (normalcdf with lower = 70, upper = 1E99, μ = 64.5, σ = 2.5). About 1.4% of women in this country are taller than 70 inches.</p></details>
+
+      <details><summary>11. How tall does a woman need to be to be in the tallest 5%?</summary>
+        <p>The tallest 5% have 95% of heights below them: invNorm(area = 0.95, μ = 64.5, σ = 2.5) ≈ <strong>68.61 inches</strong>. (By hand: <em>z</em> = 1.645, so 64.5 + 1.645(2.5) ≈ 68.61.) A woman needs to be at least about 68.6 inches tall.</p></details>
+
+      <details><summary>12. A student's commute is at the 30th percentile. Explain what that means in context.</summary>
+        <p>30% of the students in the group have commutes as short as or shorter than this student's. (It does not mean the commute is 30 minutes, or that it's 30% of anything.)</p></details>
+
+      <!-- ---------------------------------------------------------- glossary -->
+      <h2 id="glossary">Glossary</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td><strong>Individuals / variables</strong></td><td>The objects a dataset describes / the characteristics recorded about each one.</td></tr>
+            <tr><td><strong>Categorical variable</strong></td><td>Places individuals into groups or categories. Summarize with counts and percentages.</td></tr>
+            <tr><td><strong>Quantitative variable</strong></td><td>Takes numerical values where arithmetic (like averaging) makes sense. Discrete if countable, continuous if measured.</td></tr>
+            <tr><td><strong>Statistic / parameter</strong></td><td>A number describing a sample (x̄, <em>s</em>, p̂) / a population (μ, σ, <em>p</em>).</td></tr>
+            <tr><td><strong>Frequency / relative frequency</strong></td><td>The count in a category / the proportion or percent in it.</td></tr>
+            <tr><td><strong>Distribution</strong></td><td>What values a variable takes and how often it takes each.</td></tr>
+            <tr><td><strong>Dotplot / stemplot / histogram</strong></td><td>Graphs of a quantitative variable: one dot per value / stems and single-digit leaves / bars over equal-width bins.</td></tr>
+            <tr><td><strong>Cumulative relative frequency graph</strong></td><td>Shows the proportion of values at or below each value. Used to find percentiles.</td></tr>
+            <tr><td><strong>SOCS</strong></td><td>Shape, Outliers, Center, Spread: what to include when describing a distribution.</td></tr>
+            <tr><td><strong>Skewed right / left</strong></td><td>The long tail stretches toward larger / smaller values.</td></tr>
+            <tr><td><strong>Unimodal / bimodal / uniform</strong></td><td>One peak / two peaks / roughly flat.</td></tr>
+            <tr><td><strong>Mean (x̄)</strong></td><td>The sum of the values divided by <em>n</em>. Not resistant.</td></tr>
+            <tr><td><strong>Median</strong></td><td>The middle value of the sorted data. Resistant.</td></tr>
+            <tr><td><strong>Resistant</strong></td><td>Not strongly affected by extreme values or skew. Median and IQR are; mean, SD and range are not.</td></tr>
+            <tr><td><strong>Range</strong></td><td>Maximum − minimum.</td></tr>
+            <tr><td><strong>Quartiles (Q1, Q3)</strong></td><td>Medians of the lower and upper halves of the data.</td></tr>
+            <tr><td><strong>IQR</strong></td><td>Q3 − Q1: the spread of the middle 50% of the data.</td></tr>
+            <tr><td><strong>Standard deviation (<em>s</em>)</strong></td><td>The typical distance of values from the mean.</td></tr>
+            <tr><td><strong>Variance (<em>s</em><sup>2</sup>)</strong></td><td>The square of the standard deviation.</td></tr>
+            <tr><td><strong>Percentile</strong></td><td>The <em>p</em>th percentile is the value with <em>p</em>% of the data at or below it.</td></tr>
+            <tr><td><strong>Outlier (1.5 × IQR rule)</strong></td><td>A value below Q1 − 1.5·IQR or above Q3 + 1.5·IQR.</td></tr>
+            <tr><td><strong>Five-number summary</strong></td><td>Minimum, Q1, median, Q3, maximum.</td></tr>
+            <tr><td><strong>Modified boxplot</strong></td><td>A boxplot whose whiskers stop at the most extreme non-outliers, with outliers plotted separately.</td></tr>
+            <tr><td><strong>Linear transformation</strong></td><td>Changing every value by <em>a</em> + <em>bx</em>. Adding shifts center but not spread; multiplying scales both.</td></tr>
+            <tr><td><strong>Density curve</strong></td><td>A curve on or above the axis with total area 1, modeling a distribution. Area = proportion.</td></tr>
+            <tr><td><strong>Normal distribution N(μ, σ)</strong></td><td>A symmetric, single-peaked, bell-shaped density curve described by its mean and standard deviation.</td></tr>
+            <tr><td><strong>Empirical rule</strong></td><td>In a normal distribution, about 68%, 95% and 99.7% of values are within 1, 2 and 3 SDs of the mean.</td></tr>
+            <tr><td><strong>z-score</strong></td><td>(value − mean)/SD: how many standard deviations a value is from the mean.</td></tr>
+            <tr><td><strong>Standard normal distribution</strong></td><td>N(0, 1): the distribution of z-scores from a normal distribution.</td></tr>
+            <tr><td><strong>Normal probability plot</strong></td><td>A graph that shows a roughly straight line when the data is approximately normal.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Up next</h2>
+      <ul>
+        <li><strong>1.1 <a href="lesson-1/index.html">Graphing and describing data</a>:</strong> 10 questions on real baseball data (sections 1–5)</li>
+        <li><strong>1.2 Summary statistics and comparing groups</strong> (sections 6–10) <span class="muted">(coming soon)</span></li>
+        <li><strong>1.3 The normal distribution</strong> (section 11) <span class="muted">(coming soon)</span></li>
+        <li><strong>Unit 1 quiz</strong> <span class="muted">(coming soon)</span></li>
+        <li><strong>Unit 2: Exploring Two-Variable Data.</strong> Two-way tables, scatterplots, correlation and regression <span class="muted">(coming soon)</span></li>
+      </ul>
+      <p><a href="../index.html">← Back to the AP Statistics course</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a href="../../../courses.html">← All courses</a>
+    <span>Grayson Orr · Academy of Success</span>
+    <p class="legal">AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.</p>
+  </footer>
+  <script src="../../../js/progress.js"></script>
+</body>
+</html>

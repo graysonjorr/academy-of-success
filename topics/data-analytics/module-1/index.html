@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 1 Notes: Working with Data · Academy of Success</title>
+  <link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../../index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 19V13M12 19V5M19 19V9"/></svg></span><span class="brand-text"><span class="brand-name">Grayson Orr</span>Academy of Success</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <details class="nav-menu">
+          <summary>Available Courses</summary>
+          <div class="menu">
+            <a data-course="data-analytics" href="../../../topics/data-analytics/index.html">Data Analytics</a>
+            <a data-course="ap-statistics" href="../../../topics/ap-statistics/index.html">AP Statistics</a>
+            <a data-course="ap-physics" href="../../../topics/ap-physics/index.html">AP Physics 1</a>
+            <a data-course="ap-calculus" href="../../../topics/ap-calculus/index.html">AP Calculus</a>
+            <a data-course="ap-biology" href="../../../topics/ap-biology/index.html">AP Biology</a>
+            <a data-course="maisa-statistics" href="../../../topics/maisa-statistics/index.html">Maisa Statistics</a>
+            <a class="menu-all" href="../../../courses.html">Browse all courses →</a>
+          </div>
+        </details>
+        <a class="nav-link" href="../../../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <nav class="breadcrumb"><a href="../../../index.html">home</a> / <a href="../index.html">data analytics</a> / module 1 notes</nav>
+
+    <section class="lesson-hero">
+      <div class="badges"><span class="badge level-beginner">Beginner</span><span class="badge">Module notes</span><span class="badge">No code required to read</span></div>
+      <h1>Module 1: <span class="gradient-text">Working with Data.</span></h1>
+      <p class="lede">Read these notes before Lesson 1.1. They explain what a data analyst does, what data actually is, and the ideas you'll use in all three lessons of this module: pandas, cleaning messy data, and SQL. Come back to them any time you get stuck.</p>
+      <div class="stats">
+        <div class="stat"><strong>~25</strong><span>minutes</span></div>
+        <div class="stat"><strong>8</strong><span>sections</span></div>
+        <div class="stat"><strong>3</strong><span>lessons it prepares you for</span></div>
+      </div>
+    </section>
+
+    <nav class="jump" aria-label="Jump to section">
+      <a href="#analyst">1. What analysts do</a>
+      <a href="#data">2. What data is</a>
+      <a href="#types">3. Data types</a>
+      <a href="#tools">4. Your tools</a>
+      <a href="#pandas">5. Spreadsheet → pandas</a>
+      <a href="#messy">6. Messy data</a>
+      <a href="#sql">7. SQL</a>
+      <a href="#insight">8. Fact vs insight</a>
+      <a href="#check">Check yourself</a>
+      <a href="#glossary">Glossary</a>
+    </nav>
+
+    <div class="prose">
+
+      <!-- ------------------------------------------------------------------ 1 -->
+      <h2 id="analyst">1. What does a data analyst do?</h2>
+      <p>A data analyst answers questions with data. A business, a city or a sports team has a question ("Which products are selling?", "Where are the most potholes?", "Are we paying too much for wins?"), and the analyst finds the data, works through it and comes back with an answer someone can act on.</p>
+      <p class="pull">The goal isn't to make tables or charts. The goal is <em>insight</em>: something true and useful that you didn't know before you looked.</p>
+      <p>Almost every analysis, big or small, follows the same loop:</p>
+      <ol>
+        <li><strong>Ask.</strong> Start with a clear question. "Look at the sales data" isn't a question. "Which drink sold the most in March?" is.</li>
+        <li><strong>Get the data.</strong> Find a file, a database or a website that can answer it.</li>
+        <li><strong>Clean.</strong> Fix the problems: blanks, typos, duplicates, numbers stored as text. This often takes the longest.</li>
+        <li><strong>Explore.</strong> Count, filter, sort, group and compare until a pattern shows up.</li>
+        <li><strong>Share.</strong> Explain what you found in plain words, usually with a number and a chart.</li>
+      </ol>
+      <p>Then the answer usually raises a new question, and you go around again. Lesson 1.1 is mostly <em>explore</em>, 1.2 is <em>clean</em>, and 1.3 shows how to <em>get</em> and combine data stored in several tables.</p>
+
+      <!-- ------------------------------------------------------------------ 2 -->
+      <h2 id="data">2. What is data?</h2>
+      <p><strong>Data</strong> is recorded facts about things: orders, people, games, complaints, movies. In this course almost all data comes as a <strong>table</strong>, like a spreadsheet. Here's a small one we'll use as an example throughout these notes, from a made-up coffee shop:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>order_id</th><th>date</th><th>drink</th><th>size</th><th>price</th><th>rewards_member</th></tr></thead>
+          <tbody>
+            <tr><td>1001</td><td>2024-03-04</td><td>Latte</td><td>M</td><td>4.75</td><td>True</td></tr>
+            <tr><td>1002</td><td>2024-03-04</td><td>Cold brew</td><td>L</td><td>5.25</td><td>False</td></tr>
+            <tr><td>1003</td><td>2024-03-05</td><td>Latte</td><td></td><td>4.75</td><td>True</td></tr>
+            <tr><td>1004</td><td>2024-03-05</td><td>Tea</td><td>S</td><td>3.00</td><td>False</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>Each <strong>row</strong> is one thing being recorded. Here, one row is one order. Rows are also called <em>records</em> or <em>observations</em>.</li>
+        <li>Each <strong>column</strong> is one fact about that thing: its date, its drink, its price. Columns are also called <em>fields</em> or <em>variables</em>.</li>
+        <li>Each <strong>cell</strong> is one value: order 1002's price is 5.25. Order 1003 has an empty cell for size. We'll come back to that in section 6.</li>
+      </ul>
+      <p class="check"><span class="label">Most important idea</span> Before you do anything with a table, finish this sentence: <strong>"one row is one ___."</strong> This is called the table's <em>grain</em>. If one row is one order, counting rows counts orders. If one row is one <em>item</em> in an order, counting rows gives you something else entirely. Every lesson in this course has a table guide that tells you the grain.</p>
+      <p>A good table follows three rules: each row is one thing, each column is one fact, and each cell holds one value. When a table breaks these rules (two facts in one column, like <code>Toy Story (1995)</code>, or the same order listed twice), you have to clean it first. That's Lesson 1.2.</p>
+
+      <!-- ------------------------------------------------------------------ 3 -->
+      <h2 id="types">3. Data types</h2>
+      <p>Every column has a <strong>type</strong>: what kind of value it holds. The type decides what you can do with it. You can average prices, but you can't average drink names.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Examples</th><th>You can…</th><th>pandas calls it</th><th>SQL calls it</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Whole number</strong> (integer)</td><td>103 wins, 4 items</td><td>add, average, compare</td><td><code>int64</code></td><td><code>INTEGER</code></td></tr>
+            <tr><td><strong>Decimal number</strong> (float)</td><td>4.75, 0.375</td><td>add, average, compare</td><td><code>float64</code></td><td><code>DOUBLE</code>, <code>DECIMAL</code></td></tr>
+            <tr><td><strong>Text</strong> (string)</td><td>"Latte", "Brooklyn"</td><td>match, search, count</td><td><code>object</code> or <code>string</code></td><td><code>VARCHAR</code>, <code>TEXT</code></td></tr>
+            <tr><td><strong>Category</strong></td><td>S / M / L, borough</td><td>group and count</td><td>usually text; can be <code>category</code></td><td>usually text</td></tr>
+            <tr><td><strong>True / false</strong> (boolean)</td><td>True, False</td><td>filter, count how many are true</td><td><code>bool</code></td><td><code>BOOLEAN</code></td></tr>
+            <tr><td><strong>Date and time</strong></td><td>2024-03-04 08:15</td><td>sort, find the hour or month, subtract</td><td><code>datetime64</code></td><td><code>DATE</code>, <code>TIMESTAMP</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Two things that trip up almost everyone at first:</p>
+      <ul>
+        <li><strong>Looking like a number doesn't make it one.</strong> Zip codes, phone numbers and IDs are made of digits, but you'd never average them. Treat them as text. (Saving a zip code as a number also drops the leading zero: <code>02134</code> becomes <code>2134</code>.)</li>
+        <li><strong>Files don't remember types.</strong> A CSV is just text. When you load one, pandas guesses each column's type. It often guesses dates as text, and a single stray "N/A" in a price column turns the whole column into text. Checking the types right after loading is one of the first things you'll learn to do.</li>
+      </ul>
+
+      <!-- ------------------------------------------------------------------ 4 -->
+      <h2 id="tools">4. Your tools</h2>
+      <h3>CSV files</h3>
+      <p>Most datasets in this course come as <strong>CSV</strong> files (comma-separated values). A CSV is a plain text file where each line is a row and commas separate the columns. Our coffee table as a CSV looks like this:</p>
+      <pre><code>order_id,date,drink,size,price,rewards_member
+1001,2024-03-04,Latte,M,4.75,True
+1002,2024-03-04,Cold brew,L,5.25,False
+1003,2024-03-05,Latte,,4.75,True
+1004,2024-03-05,Tea,S,3.00,False</code></pre>
+      <p>Notice order 1003: two commas in a row (<code>,,</code>) means an empty cell. Any program can open a CSV, including Excel and Google Sheets, which is why they're everywhere.</p>
+
+      <h3>Spreadsheets vs pandas vs SQL</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Spreadsheet</th><th>pandas (Python)</th><th>SQL</th></tr></thead>
+          <tbody>
+            <tr><td><strong>How you work</strong></td><td>click and type in cells</td><td>write code in a notebook</td><td>write queries against a database</td></tr>
+            <tr><td><strong>Comfortable size</strong></td><td>up to ~100,000 rows</td><td>millions of rows</td><td>millions to billions</td></tr>
+            <tr><td><strong>Repeatable?</strong></td><td>hard: steps are clicks</td><td>yes: rerun the notebook</td><td>yes: rerun the query</td></tr>
+            <tr><td><strong>Best at</strong></td><td>quick looks, small tables</td><td>cleaning, analysis, charts</td><td>storing, filtering and joining big tables</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Analysts use all three, often on the same project. The big step up from a spreadsheet is that code is <strong>repeatable</strong>: when next month's data arrives, you rerun the notebook instead of redoing 40 clicks. And anyone can read your code to see exactly what you did.</p>
+
+      <h3>Notebooks</h3>
+      <p>Every lesson comes with a <strong>Jupyter notebook</strong> (a <code>.ipynb</code> file). A notebook is a page made of <strong>cells</strong>. Some cells are text; others hold code. You run a code cell with <strong>Shift + Enter</strong>, and its result appears right below it. You can open notebooks in VS Code, JupyterLab, or for free in your browser with Google Colab.</p>
+      <p>Cells share memory: if you load data in cell 1, cell 5 can use it. That also means order matters. If something breaks strangely, restart and run all cells from the top.</p>
+
+      <h3 id="pip">Installing packages with pip</h3>
+      <p>Python on its own doesn't know how to work with tables. <strong>pandas</strong> is a <strong>package</strong>: code that other people wrote and shared for free, which you add to Python. Using one takes two steps:</p>
+      <ul>
+        <li><strong>Install it once</strong> on your computer, with <code>pip install pandas</code>.</li>
+        <li><strong>Import it</strong> at the top of every notebook that uses it, with <code>import pandas as pd</code>.</li>
+      </ul>
+      <p><strong>pip</strong> is the tool that installs packages. It comes with Python. You tell it a package's name, and it downloads the package from the Python Package Index (PyPI), along with any other packages it needs.</p>
+      <p>You run pip in a <strong>terminal</strong>: a window where you type commands instead of clicking. To open one:</p>
+      <ul>
+        <li><strong>Mac:</strong> press <strong>Cmd + Space</strong>, type <em>Terminal</em>, and press Enter.</li>
+        <li><strong>Windows:</strong> open the Start menu and type <em>cmd</em> to open Command Prompt. If you installed Anaconda, open <em>Anaconda Prompt</em> instead.</li>
+        <li><strong>VS Code:</strong> choose <strong>Terminal → New Terminal</strong> from the menu.</li>
+      </ul>
+      <p>Then type the command and press Enter. You can install several packages at once by listing them:</p>
+      <pre><code>pip install pandas jupyter</code></pre>
+      <p>pip prints a lot of text while it works. When you see a line starting with <code>Successfully installed</code>, it worked. If it says <code>Requirement already satisfied</code>, you already had it. To check later, <code>pip show pandas</code> prints the version you have.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>If you see…</th><th>Try</th></tr></thead>
+          <tbody>
+            <tr><td><code>pip: command not found</code> (Mac)</td><td><code>python3 -m pip install pandas</code></td></tr>
+            <tr><td><code>'pip' is not recognized…</code> (Windows)</td><td><code>py -m pip install pandas</code></td></tr>
+            <tr><td><code>ModuleNotFoundError: No module named 'pandas'</code> in your notebook, even after installing</td><td>Your computer has more than one Python, and the terminal installed into a different one than your notebook uses. Run <code>%pip install pandas</code> in a notebook cell instead, then restart the notebook (<strong>Kernel → Restart</strong>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="check"><span class="label">Shortcut</span> If you installed <strong>Anaconda</strong>, or you use <strong>Google Colab</strong>, pandas, matplotlib and Jupyter are already there, so you can skip this for Module 1. Module 2 explains packages in more depth: <a href="../module-2/index.html#packages">Python packages: borrowing other people's code</a>.</p>
+
+      <!-- ------------------------------------------------------------------ 5 -->
+      <h2 id="pandas">5. From spreadsheet to pandas <span class="muted">(Lesson 1.1)</span></h2>
+      <p><strong>pandas</strong> is the Python library analysts use to work with tables. In pandas a table is called a <strong>DataFrame</strong> (usually saved in a variable named <code>df</code>) and one column is called a <strong>Series</strong>. Everything you do in a spreadsheet has a pandas version:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>In a spreadsheet you…</th><th>In pandas you write…</th></tr></thead>
+          <tbody>
+            <tr><td>open the file</td><td><code>df = pd.read_csv("data/orders.csv")</code></td></tr>
+            <tr><td>look at the top rows</td><td><code>df.head()</code></td></tr>
+            <tr><td>check how many rows and columns</td><td><code>df.shape</code></td></tr>
+            <tr><td>check each column's type</td><td><code>df.dtypes</code></td></tr>
+            <tr><td>select one column</td><td><code>df["price"]</code></td></tr>
+            <tr><td>filter to some rows</td><td><code>df[df["drink"] == "Latte"]</code></td></tr>
+            <tr><td>sort a column</td><td><code>df.sort_values("price", ascending=False)</code></td></tr>
+            <tr><td>count each value</td><td><code>df["drink"].value_counts()</code></td></tr>
+            <tr><td>use SUM or AVERAGE</td><td><code>df["price"].sum()</code>, <code>df["price"].mean()</code></td></tr>
+            <tr><td>make a pivot table</td><td><code>df.groupby("drink")["price"].mean()</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Put together, a first look at a new dataset usually goes like this:</p>
+      <pre><code>import pandas as pd
+
+df = pd.read_csv("data/orders.csv")   # load the file
+
+df.shape          # (4, 6): 4 rows, 6 columns
+df.head()         # the first 5 rows
+df.dtypes         # the type pandas guessed for each column
+
+df["drink"].value_counts()             # Latte 2, Cold brew 1, Tea 1
+df[df["price"] &gt; 4]                    # only orders over $4
+df.groupby("drink")["price"].mean()    # average price of each drink</code></pre>
+      <p>Two pieces of filtering are worth learning now. <code>df["price"] &gt; 4</code> on its own gives a column of True/False, one per row. Putting it inside <code>df[ ... ]</code> keeps only the True rows. To combine conditions, use <code>&amp;</code> (and) or <code>|</code> (or), with each condition in parentheses:</p>
+      <pre><code>df[(df["drink"] == "Latte") &amp; (df["rewards_member"] == True)]</code></pre>
+
+      <!-- ------------------------------------------------------------------ 6 -->
+      <h2 id="messy">6. When the data is messy <span class="muted">(Lesson 1.2)</span></h2>
+      <p>Real data is rarely ready to use. People make typos, systems change, forms get left blank. Cleaning is about finding these problems and deciding what to do about each one. Here are the problems you'll meet most often:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Problem</th><th>Looks like</th><th>Usual fix in pandas</th></tr></thead>
+          <tbody>
+            <tr><td>Missing values</td><td>blank cells</td><td><code>.isna()</code> to find; then drop, fill or flag (below)</td></tr>
+            <tr><td>Hidden missing values</td><td>"N/A", "unknown", "-", 0 or 999 standing in for blank</td><td><code>pd.read_csv(..., na_values=["N/A", "unknown"])</code> or <code>.replace(...)</code></td></tr>
+            <tr><td>Duplicates</td><td>the same row twice</td><td><code>.duplicated()</code>, <code>.drop_duplicates()</code></td></tr>
+            <tr><td>Inconsistent text</td><td>"Latte", "latte ", "LATTE"</td><td><code>.str.strip().str.lower()</code></td></tr>
+            <tr><td>Wrong type</td><td>prices like "$4.75" stored as text</td><td><code>.str.replace("$", "")</code> then <code>pd.to_numeric(...)</code></td></tr>
+            <tr><td>Dates stored as text</td><td>"2024-03-04" you can't sort by month</td><td><code>pd.to_datetime(...)</code></td></tr>
+            <tr><td>Two facts in one column</td><td><code>Toy Story (1995)</code>; <code>Comedy|Drama</code></td><td><code>.str.extract(...)</code>, <code>.str.split(...)</code></td></tr>
+            <tr><td>Impossible values</td><td>a price of −3, an age of 240</td><td>filter them out or treat as missing, and note it</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Missing values</h3>
+      <p>pandas shows an empty cell as <code>NaN</code> ("not a number"). SQL calls the same thing <code>NULL</code>. Either way it means <em>we don't know this value</em>, which is not the same as zero. An order with no size listed isn't size zero. A movie with no budget listed didn't cost $0.</p>
+      <p>Start by counting what's missing in every column:</p>
+      <pre><code>df.isna().sum()     # how many blanks in each column</code></pre>
+      <p>Then choose what to do. There's no single right answer. It depends on why the value is missing and what question you're answering:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Option</th><th>Code</th><th>Good when…</th><th>Risk</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Drop</strong> the rows</td><td><code>df.dropna(subset=["size"])</code></td><td>only a few rows are missing and they look random</td><td>throwing away a lot of data, or a whole group</td></tr>
+            <tr><td><strong>Fill</strong> with a value</td><td><code>df["size"].fillna("M")</code><br><code>df["price"].fillna(df["price"].median())</code></td><td>there's a sensible default, or you need a value to do math</td><td>you're making up data; averages look more certain than they are</td></tr>
+            <tr><td><strong>Flag</strong> it</td><td><code>df["size_missing"] = df["size"].isna()</code></td><td>the fact that it's missing might matter</td><td>almost none; often combined with fill</td></tr>
+            <tr><td><strong>Leave</strong> it</td><td>do nothing</td><td>the column doesn't matter for your question</td><td>most pandas math skips NaN quietly, so check your counts</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="check"><span class="label">Rule of thumb</span> Always write down what you changed and why. "Dropped 12 of 9,742 movies with no year" lets anyone reading your work trust it, or disagree with you for a good reason.</p>
+
+      <!-- ------------------------------------------------------------------ 7 -->
+      <h2 id="sql">7. An introduction to SQL <span class="muted">(Lesson 1.3)</span></h2>
+      <p>Large organizations don't keep their data in one CSV. They keep it in a <strong>database</strong>: many tables, each about one kind of thing, linked together. <strong>SQL</strong> (Structured Query Language, said "sequel" or "S-Q-L") is the language for asking a database questions. It's been around for 50 years and almost every company uses it, which makes it one of the most useful skills an analyst can have.</p>
+
+      <h3>Why many tables instead of one?</h3>
+      <p>Suppose the coffee shop wants customers' names. You could add a name column to every order, but then a regular's name would be typed hundreds of times, and fixing a typo means fixing every copy. Instead, databases keep each fact in one place:</p>
+      <div class="two-col">
+        <div>
+          <p><strong>orders</strong> (one row per order)</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>order_id</th><th>customer_id</th><th>drink</th><th>price</th></tr></thead>
+              <tbody>
+                <tr><td>1001</td><td>7</td><td>Latte</td><td>4.75</td></tr>
+                <tr><td>1002</td><td>9</td><td>Cold brew</td><td>5.25</td></tr>
+                <tr><td>1003</td><td>7</td><td>Latte</td><td>4.75</td></tr>
+                <tr><td>1004</td><td>12</td><td>Tea</td><td>3.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <p><strong>customers</strong> (one row per customer)</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>customer_id</th><th>name</th></tr></thead>
+              <tbody>
+                <tr><td>7</td><td>Maya</td></tr>
+                <tr><td>9</td><td>Luis</td></tr>
+                <tr><td>15</td><td>Priya</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p><code>customer_id</code> is a <strong>key</strong>: a column that names exactly one row. It's what connects the two tables. Order 1001 belongs to customer 7, and the customers table tells us customer 7 is Maya.</p>
+
+      <h3>The shape of a query</h3>
+      <p>A SQL query reads almost like a sentence. Clauses always go in this order, and you only use the ones you need:</p>
+      <pre><code>SELECT   drink, AVG(price) AS avg_price   -- which columns to show
+FROM     orders                           -- which table
+WHERE    price &gt; 3                        -- which rows to keep
+GROUP BY drink                            -- one result row per drink
+ORDER BY avg_price DESC                   -- sort the result
+LIMIT    10;                              -- only the first 10 rows</code></pre>
+      <p>The database doesn't run it in the order you write it. It starts with <code>FROM</code> (find the table), then <code>WHERE</code> (drop rows), then <code>GROUP BY</code> (make groups), then <code>SELECT</code> (pick and calculate columns), and finally <code>ORDER BY</code> and <code>LIMIT</code>. That's why you can't use a name you made in <code>SELECT</code> (like <code>avg_price</code>) inside <code>WHERE</code>: when <code>WHERE</code> runs, that name doesn't exist yet.</p>
+
+      <h3>Joins</h3>
+      <p>A <strong>join</strong> lines up rows from two tables wherever their keys match:</p>
+      <pre><code>SELECT o.order_id, c.name, o.drink
+FROM orders o
+JOIN customers c ON o.customer_id = c.customer_id;</code></pre>
+      <p>The <code>o</code> and <code>c</code> are short nicknames (<em>aliases</em>) so you can say which table each column comes from. The result has three rows: orders 1001 and 1003 (Maya) and 1002 (Luis). Two rows go missing, and that's worth noticing:</p>
+      <ul>
+        <li>Order 1004 belongs to customer 12, who isn't in the customers table, so it's dropped.</li>
+        <li>Priya (customer 15) has no orders, so she doesn't appear.</li>
+      </ul>
+      <p>A plain <code>JOIN</code> (also called an <strong>inner join</strong>) keeps only rows that match on both sides. A <code>LEFT JOIN</code> keeps <em>every</em> row from the first table and fills in <code>NULL</code> where there's no match, so order 1004 would stay with a blank name. Whenever you join, compare row counts before and after. Rows that quietly disappear (or multiply) are the most common SQL mistake.</p>
+
+      <h3>Getting data ready with SQL</h3>
+      <p>SQL is also how analysts prepare data before analyzing it: keeping only the years or rows you need, combining tables, and adding up detail rows into totals. In Lesson 1.3 the baseball data is already clean, but there's still prep to do. Team records go back to 1871 while salaries only start in 1985, so every payroll question has to stick to 1985–2016. And salaries are listed one row per <em>player</em>, so you'll add them up into one row per <em>team</em> before comparing them to wins. Grain again.</p>
+
+      <h3>pandas and SQL side by side</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Task</th><th>pandas</th><th>SQL</th></tr></thead>
+          <tbody>
+            <tr><td>pick columns</td><td><code>df[["drink", "price"]]</code></td><td><code>SELECT drink, price</code></td></tr>
+            <tr><td>filter rows</td><td><code>df[df["price"] &gt; 3]</code></td><td><code>WHERE price &gt; 3</code></td></tr>
+            <tr><td>group and average</td><td><code>df.groupby("drink")["price"].mean()</code></td><td><code>SELECT drink, AVG(price) ... GROUP BY drink</code></td></tr>
+            <tr><td>sort</td><td><code>df.sort_values("price", ascending=False)</code></td><td><code>ORDER BY price DESC</code></td></tr>
+            <tr><td>combine tables</td><td><code>orders.merge(customers, on="customer_id")</code></td><td><code>JOIN customers ON ...</code></td></tr>
+            <tr><td>find blanks</td><td><code>df["size"].isna()</code></td><td><code>WHERE size IS NULL</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Same ideas, different words. Once you know one, the other comes quickly.</p>
+
+      <!-- ------------------------------------------------------------------ 8 -->
+      <h2 id="insight">8. A fact isn't an insight yet</h2>
+      <p>At the end of every lesson you'll write a few sentences about what you found. Here's the difference between a weak answer and a strong one:</p>
+      <ul>
+        <li><strong>A fact:</strong> "Lattes had 2 orders."</li>
+        <li><strong>An insight:</strong> "Lattes made up half of all orders, twice as many as any other drink, and every latte buyer was a rewards member. A latte promotion for rewards members is likely to reach the shop's most loyal customers."</li>
+      </ul>
+      <p>A strong answer has three parts: <strong>a number</strong>, <strong>a comparison</strong> (bigger than what? compared to when?) and <strong>a "so what"</strong> (why someone should care). It's also honest about its limits. Four orders is far too few to bet a promotion on, and a good analyst would say so.</p>
+
+      <!-- ------------------------------------------------------------- check -->
+      <h2 id="check">Check yourself</h2>
+      <p class="muted">Answer each one in your head before opening it.</p>
+
+      <details><summary>1. A table of NBA games has one row per player per game. A friend counts the rows to find how many games were played. What's wrong?</summary>
+        <p>The grain is player-game, not game. Each game appears once for every player who played in it, so counting rows gives roughly 20–25 times the real number of games. They'd need to count the distinct game IDs instead.</p></details>
+
+      <details><summary>2. Should a column of US zip codes be stored as a number or as text? Why?</summary>
+        <p>Text. You never do math with zip codes, and storing them as numbers drops leading zeros (02134 becomes 2134).</p></details>
+
+      <details><summary>3. A survey's "income" column has 30% blanks. Is filling them with the average income a good idea?</summary>
+        <p>Probably not. With that much missing, filling makes up nearly a third of the data and makes everyone look more "average" than they are. People who skip an income question may also differ from people who answer it. Better options: flag the missing rows, report results with and without them, or leave them out of income questions only, and say so.</p></details>
+
+      <details><summary>4. What does <code>df[df["borough"] == "BROOKLYN"]</code> give you?</summary>
+        <p>A new table with only the rows where the borough is exactly "BROOKLYN". Exactly is the key word: "Brooklyn" or "BROOKLYN " (with a space) wouldn't match. That's why cleaning text matters.</p></details>
+
+      <details><summary>5. You join orders (500 rows) to customers and get 430 rows back. What might have happened?</summary>
+        <p>A plain JOIN dropped 70 orders whose <code>customer_id</code> wasn't found in the customers table (or was NULL). Use a <code>LEFT JOIN</code> to keep them, then look at why they don't match.</p></details>
+
+      <details><summary>6. Put these in the order the database runs them: <code>SELECT</code>, <code>WHERE</code>, <code>FROM</code>, <code>GROUP BY</code>.</summary>
+        <p><code>FROM</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>SELECT</code>.</p></details>
+
+      <!-- ---------------------------------------------------------- glossary -->
+      <h2 id="glossary">Glossary</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td><strong>Row / record</strong></td><td>One thing being recorded (an order, a game, a complaint).</td></tr>
+            <tr><td><strong>Column / field</strong></td><td>One fact recorded about every row.</td></tr>
+            <tr><td><strong>Grain</strong></td><td>What one row represents: "one row per ___".</td></tr>
+            <tr><td><strong>Data type</strong></td><td>The kind of value a column holds: number, text, true/false, date.</td></tr>
+            <tr><td><strong>CSV</strong></td><td>A plain text file of a table, with commas between columns.</td></tr>
+            <tr><td><strong>DataFrame</strong></td><td>A table in pandas. One column of it is a <strong>Series</strong>.</td></tr>
+            <tr><td><strong>Notebook</strong></td><td>A file of text and code cells you run one at a time (<code>.ipynb</code>).</td></tr>
+            <tr><td><strong>NaN / NULL</strong></td><td>A missing value in pandas / SQL. It means "unknown", not zero.</td></tr>
+            <tr><td><strong>Database</strong></td><td>A collection of linked tables you can query.</td></tr>
+            <tr><td><strong>Query</strong></td><td>A question written in SQL.</td></tr>
+            <tr><td><strong>Key</strong></td><td>A column that names exactly one row, used to link tables.</td></tr>
+            <tr><td><strong>Join</strong></td><td>Lining up rows from two tables where their keys match.</td></tr>
+            <tr><td><strong>Aggregate</strong></td><td>Combining many rows into one number: count, sum, average.</td></tr>
+            <tr><td><strong>Insight</strong></td><td>A finding that's true, compared to something, and useful for a decision.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Up next</h2>
+      <ul>
+        <li><strong>1.1 <a href="../../pandas/nyc-311/index.html">Spreadsheet to pandas: what do New Yorkers complain about?</a></strong> One week of real NYC 311 complaints</li>
+        <li><strong>1.2 <a href="../../pandas/movies-cleaning/index.html">Cleaning messy data: movies</a></strong> Real MovieLens data that looks tidy and isn't</li>
+        <li><strong>1.3 <a href="../../sql/moneyball/index.html">Moneyball: are teams buying wins?</a></strong> SQL on real baseball data</li>
+      </ul>
+      <p>Finished all three? Test yourself with the <a href="quiz.html"><strong>Module 1 quiz</strong></a>: 15 multiple-choice questions, about 10 minutes.</p>
+      <p><a href="../index.html">← Back to the Data Analytics course</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a href="../../../courses.html">← All courses</a>
+    <span>Grayson Orr · Academy of Success</span>
+  </footer>
+  <script src="../../../js/progress.js"></script>
+</body>
+</html>

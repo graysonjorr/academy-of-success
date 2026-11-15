@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 2 Notes: Visualizing Data · Academy of Success</title>
+  <link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../../index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 19V13M12 19V5M19 19V9"/></svg></span><span class="brand-text"><span class="brand-name">Grayson Orr</span>Academy of Success</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <details class="nav-menu">
+          <summary>Available Courses</summary>
+          <div class="menu">
+            <a data-course="data-analytics" href="../../../topics/data-analytics/index.html">Data Analytics</a>
+            <a data-course="ap-statistics" href="../../../topics/ap-statistics/index.html">AP Statistics</a>
+            <a data-course="ap-physics" href="../../../topics/ap-physics/index.html">AP Physics 1</a>
+            <a data-course="ap-calculus" href="../../../topics/ap-calculus/index.html">AP Calculus</a>
+            <a data-course="ap-biology" href="../../../topics/ap-biology/index.html">AP Biology</a>
+            <a data-course="maisa-statistics" href="../../../topics/maisa-statistics/index.html">Maisa Statistics</a>
+            <a class="menu-all" href="../../../courses.html">Browse all courses →</a>
+          </div>
+        </details>
+        <a class="nav-link" href="../../../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <nav class="breadcrumb"><a href="../../../index.html">home</a> / <a href="../index.html">data analytics</a> / module 2 notes</nav>
+
+    <section class="lesson-hero">
+      <div class="badges"><span class="badge level-beginner">Beginner</span><span class="badge">Module notes</span><span class="badge">Builds on Module 1</span></div>
+      <h1>Module 2: <span class="gradient-text">Visualizing Data.</span></h1>
+      <p class="lede">In Module 1 you found answers in tables. Now you'll show them. These notes explain why charts matter, what Python packages are and how to install them, how to pick and design a chart, and what you need to know about matplotlib, maps with geopandas, and dashboards before the three lessons in this module.</p>
+      <div class="stats">
+        <div class="stat"><strong>~30</strong><span>minutes</span></div>
+        <div class="stat"><strong>7</strong><span>sections</span></div>
+        <div class="stat"><strong>3</strong><span>lessons it prepares you for</span></div>
+      </div>
+    </section>
+
+    <nav class="jump" aria-label="Jump to section">
+      <a href="#why">1. Why visualize</a>
+      <a href="#packages">2. Python packages</a>
+      <a href="#choose">3. Pick the chart</a>
+      <a href="#design">4. Design habits</a>
+      <a href="#matplotlib">5. matplotlib</a>
+      <a href="#maps">6. Maps &amp; geopandas</a>
+      <a href="#dashboards">7. Dashboards</a>
+      <a href="#check">Check yourself</a>
+      <a href="#glossary">Glossary</a>
+    </nav>
+
+    <div class="prose">
+
+      <!-- ------------------------------------------------------------------ 1 -->
+      <h2 id="why">1. Why visualize?</h2>
+      <p>In Module 1 you summarized data with numbers: counts, medians, averages. Numbers are precise, but they can hide things. In 1973 the statistician Francis Anscombe made four small datasets to prove it. All four have the same averages, the same correlation and the same best-fit line. Here they are as charts:</p>
+    </div>
+    <figure class="target">
+      <img src="img/anscombe.png" alt="Four scatter plots with the same best-fit line. Set I is a loose straight-line trend, set II is a smooth curve, set III is a tight line with one outlier far above it, and set IV is a vertical stack of points at x = 8 plus a single point far to the right." loading="lazy">
+      <figcaption>Anscombe's quartet (1973). Every set has mean x = 9, mean y = 7.50, correlation 0.82 and best-fit line y = 3 + 0.5x.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>If you only looked at the summary numbers, you'd say these four datasets were the same. One look at the charts shows they couldn't be more different. Only set I is the simple straight-line trend the numbers suggest.</p>
+      <p class="pull">Look at your data before you summarize it, and show it when you explain it.</p>
+      <p>Charts do two different jobs, and it helps to know which one you're doing:</p>
+      <ul>
+        <li><strong>Exploring:</strong> quick, rough charts for yourself, to find patterns and problems. Nobody else sees them, so speed beats polish.</li>
+        <li><strong>Explaining:</strong> careful charts for someone else, built to make one point clearly. This is where design matters (sections 3 and 4).</li>
+      </ul>
+
+      <!-- ------------------------------------------------------------------ 2 -->
+      <h2 id="packages">2. Python packages: borrowing other people's code</h2>
+      <p>In Module 1 you wrote <code>import pandas as pd</code> at the top of every notebook without much explanation. Here's what that line actually does, because this module uses several new tools that work the same way.</p>
+
+      <h3>What a package is</h3>
+      <p>Python on its own can do math, handle text and run loops, but it doesn't know anything about tables, charts or maps. A <strong>package</strong> is a bundle of code that someone else wrote and shared so you don't have to write it yourself. pandas is a package: thousands of lines of code that give you DataFrames, <code>read_csv</code>, <code>groupby</code> and everything else you used in Module 1.</p>
+      <p>Think of Python as a phone and packages as apps. The phone comes with a few basics. To do something specific, you install the app for it once, then open it whenever you need it. Most packages are free and live on the <strong>Python Package Index (PyPI)</strong>, which holds hundreds of thousands of them.</p>
+      <p>You'll also hear the words <strong>library</strong> and <strong>module</strong>. In everyday use, people treat all three as the same thing. Strictly speaking, a <em>module</em> is one file of Python code, a <em>package</em> is a folder of modules, and <em>library</em> is the informal word for either. For example, <code>pyplot</code> is a module inside the matplotlib package.</p>
+
+      <h3>Install once, import every time</h3>
+      <p>Using a package takes two separate steps, and mixing them up is the most common beginner problem:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Step</th><th>Command</th><th>How often</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Install</strong></td><td><code>pip install geopandas</code></td><td>once per computer</td><td>downloads the package from PyPI and saves it on your computer</td></tr>
+            <tr><td><strong>Import</strong></td><td><code>import geopandas as gpd</code></td><td>at the top of every notebook</td><td>loads the installed package so this notebook can use it</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><code>pip</code> is Python's installer. You can run <code>pip install ...</code> in a terminal, or inside a notebook cell as <code>%pip install ...</code>. The notebook version is safer, because it installs into the same Python your notebook is using. Packages often need other packages (geopandas is built on top of pandas, for example), and pip installs those automatically. Never used a terminal? <a href="../module-1/index.html#pip">Module 1 §4</a> shows how to open one and run pip.</p>
+      <p class="check"><span class="label">Using Anaconda?</span> Install extra packages with <code>conda install geopandas</code> instead of pip. conda checks that the new package fits with everything Anaconda already installed. pip can quietly upgrade core packages like numpy and pandas to make room, which can break other tools that depend on the old versions.</p>
+      <p>The <code>as gpd</code> part gives the package a short nickname, so you can write <code>gpd.read_file()</code> instead of <code>geopandas.read_file()</code>. You could pick any nickname, but everyone uses the same ones, which makes code easy to read and examples easy to copy:</p>
+      <pre><code>import pandas as pd                 # tables (Module 1)
+import numpy as np                  # fast math on lists of numbers
+import matplotlib.pyplot as plt     # charts (Lesson 2.1)
+import geopandas as gpd             # maps (Lesson 2.2)
+import plotly.express as px         # interactive charts (Lesson 2.3)
+import streamlit as st              # dashboards as web apps (Lesson 2.3)</code></pre>
+
+      <h3>When it goes wrong</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>You see</th><th>It means</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td><code>ModuleNotFoundError: No module named 'geopandas'</code></td><td>the package isn't installed in the Python your notebook uses</td><td>run <code>%pip install geopandas</code> in a cell, then restart the notebook (the kernel)</td></tr>
+            <tr><td><code>NameError: name 'gpd' is not defined</code></td><td>it's installed, but this notebook hasn't imported it yet</td><td>run the <code>import</code> cell at the top first</td></tr>
+            <tr><td><code>pip</code> says "Requirement already satisfied"</td><td>it's already installed</td><td>nothing to fix: just import it</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ------------------------------------------------------------------ 3 -->
+      <h2 id="choose">3. Picking the right chart</h2>
+      <p>Start with the question you're answering, not the chart you'd like to make. The question decides the chart:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Your question is about…</th><th>Use</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>change over time</strong></td><td>line chart</td><td>average payroll, 1985–2016</td></tr>
+            <tr><td><strong>comparing categories</strong></td><td>bar chart, sorted</td><td>complaints by borough</td></tr>
+            <tr><td><strong>a relationship</strong> between two numbers</td><td>scatter plot</td><td>payroll vs win %</td></tr>
+            <tr><td><strong>how values are spread out</strong></td><td>histogram or box plot</td><td>hours to close a 311 complaint</td></tr>
+            <tr><td><strong>parts of a whole</strong></td><td>bar chart (a pie only for 2–3 parts)</td><td>share of complaints by agency</td></tr>
+            <tr><td><strong>above or below a middle point</strong></td><td>diverging bars</td><td>wins above or below expected</td></tr>
+            <tr><td><strong>where</strong> something happens</td><td>map</td><td>median income by county</td></tr>
+            <tr><td><strong>one important number</strong></td><td>no chart: just show the number, big</td><td>"64,629 complaints this week"</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Pie charts are tempting but hard to read: people compare lengths far more accurately than angles. With more than three slices, a sorted bar chart almost always works better.</p>
+
+      <!-- ------------------------------------------------------------------ 4 -->
+      <h2 id="design">4. Design habits that make charts clear</h2>
+      <p>Here's the same real data from Lesson 1.1, drawn two ways:</p>
+    </div>
+    <figure class="target">
+      <img src="img/highlight.png" alt="Left: five vertical bars for the NYC boroughs in random order, each a different bright color. Right: the same data as sorted horizontal bars, all gray except Brooklyn in blue, with the count printed next to each bar and the title stating that Brooklyn filed the most complaints." loading="lazy">
+      <figcaption>NYC 311 complaints by borough, Jan 8–14, 2024 (the Lesson 1.1 data).</figcaption>
+    </figure>
+    <div class="prose">
+      <p>Both are "correct", but the right one does the work for the reader. It uses most of the habits below:</p>
+      <ul>
+        <li><strong>The title states the finding.</strong> "Brooklyn filed the most 311 complaints" tells the reader what to see. "Complaints by borough" makes them work it out.</li>
+        <li><strong>Sort bars by size</strong>, unless the categories have a natural order (like months).</li>
+        <li><strong>Color has one job.</strong> Gray for context, one color for the thing the chart is about. A different color for every bar adds noise and makes readers look for a meaning that isn't there.</li>
+        <li><strong>Label axes with units</strong> ("Complaints (thousands)", "$ millions"). Label the few points that matter directly instead of making readers match colors to a legend.</li>
+        <li><strong>Bars start at zero.</strong> A bar's length is its value. Cutting off the bottom makes small differences look huge. (Line charts can start elsewhere when the change is what matters.)</li>
+        <li><strong>One y-axis per chart.</strong> Two y-axes on one chart can make any two lines look related just by stretching one of them. Use two charts stacked on a shared x-axis instead.</li>
+        <li><strong>Many groups? Use small multiples:</strong> a grid of small charts with the same axes, instead of one chart with ten tangled colors.</li>
+        <li><strong>Pick colors by what they show.</strong> For amounts (low to high), use one color from light to dark. For above/below a middle point, use two opposite colors with a neutral middle. Avoid rainbow color scales: they create boundaries that aren't in the data.</li>
+        <li><strong>Don't rely on color alone.</strong> About 1 in 12 men has some color blindness, and red vs green is the hardest pair to tell apart. Labels, position and blue vs red or orange are safer.</li>
+        <li><strong>Skip the decoration:</strong> no 3D, no shadows, light gridlines. Every mark should carry information.</li>
+      </ul>
+      <p class="check"><span class="label">Rule of thumb</span> Before you share a chart, ask: <strong>what's the one thing I want someone to notice?</strong> Then check that the title says it and the color points to it.</p>
+
+      <!-- ------------------------------------------------------------------ 5 -->
+      <h2 id="matplotlib">5. Charts in Python with matplotlib <span class="muted">(Lesson 2.1)</span></h2>
+      <p><strong>matplotlib</strong> is Python's most widely used charting package. Most other Python chart tools are built on it, and pandas uses it when you call <code>.plot()</code>. You'll mostly use its <code>pyplot</code> module, imported as <code>plt</code>.</p>
+      <p>Every matplotlib chart has two layers:</p>
+      <ul>
+        <li>The <strong>figure</strong> (<code>fig</code>) is the whole image, like a blank sheet of paper. You save the figure.</li>
+        <li>An <strong>axes</strong> (<code>ax</code>) is one chart on that sheet: its bars or lines, its x- and y-axis, its title. A figure can hold several, like the four panels of Anscombe's quartet.</li>
+      </ul>
+      <p>Almost every chart follows the same recipe: make the figure and axes, draw on the axes, label it, show or save it.</p>
+      <pre><code>import matplotlib.pyplot as plt
+
+drinks = ["Latte", "Cold brew", "Tea"]
+orders = [212, 148, 95]
+
+fig, ax = plt.subplots()                    # 1. a figure with one axes
+ax.barh(drinks, orders, color="#2a78d6")    # 2. draw: horizontal bars
+ax.set_title("Lattes outsell everything")   # 3. label: the title states the finding
+ax.set_xlabel("Orders in March")
+fig.savefig("drinks.png", dpi=200)          # 4. save (before show)
+plt.show()                                  #    and show it in the notebook</code></pre>
+      <p>The drawing step changes with the chart type. Everything else stays the same:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Chart</th><th>matplotlib</th></tr></thead>
+          <tbody>
+            <tr><td>line</td><td><code>ax.plot(x, y)</code></td></tr>
+            <tr><td>bar / horizontal bar</td><td><code>ax.bar(labels, values)</code> / <code>ax.barh(labels, values)</code></td></tr>
+            <tr><td>scatter</td><td><code>ax.scatter(x, y)</code></td></tr>
+            <tr><td>histogram</td><td><code>ax.hist(values, bins=20)</code></td></tr>
+            <tr><td>label one point</td><td><code>ax.annotate("text", xy=(x, y))</code></td></tr>
+            <tr><td>several charts in a grid</td><td><code>fig, axes = plt.subplots(1, 4, sharey=True)</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The numbers in that example are made up. Lesson 2.1 uses the real baseball data from Lesson 1.3, ten charts in a row, each adding one matplotlib skill and one design habit from section 4.</p>
+
+      <!-- ------------------------------------------------------------------ 6 -->
+      <h2 id="maps">6. Maps and geopandas <span class="muted">(Lesson 2.2)</span></h2>
+      <p>Some questions are about <em>where</em>: which counties earn the most, where complaints cluster, which states are growing. For those, a map is often the clearest chart.</p>
+
+      <h3>What geographic data looks like</h3>
+      <p>To draw a map, the computer needs the <strong>shape</strong> of each place. Geographic data stores shapes as coordinates, and every shape is one of three kinds:</p>
+      <ul>
+        <li><strong>Points:</strong> one location, like a 311 complaint or a store.</li>
+        <li><strong>Lines:</strong> a path, like a road or river.</li>
+        <li><strong>Polygons:</strong> an area with a border, like a county or a state.</li>
+      </ul>
+      <p>Coordinates are <strong>longitude</strong> (east–west, the x) and <strong>latitude</strong> (north–south, the y). Watch the order: in code it's usually (longitude, latitude), the opposite of how people say it out loud. Shapes come in files like <strong>GeoJSON</strong> (<code>.geojson</code>) or <strong>shapefiles</strong> (<code>.shp</code>, which arrive as a group of files that must stay together).</p>
+
+      <h3>What geopandas is</h3>
+      <p><strong>geopandas</strong> is a Python package that adds maps to pandas. It gives you a <strong>GeoDataFrame</strong>: a normal DataFrame with one extra column, <code>geometry</code>, that holds each row's shape. Everything you learned in Module 1 still works on it: filtering, <code>merge</code>, <code>groupby</code>, <code>value_counts</code>. On top of that, it can read shape files, draw maps and do geographic math like areas and distances.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>county_fips</th><th>name</th><th>state</th><th>geometry</th></tr></thead>
+          <tbody>
+            <tr><td>06037</td><td>Los Angeles</td><td>California</td><td>POLYGON ((-118.65 34.24, -118.63 34.24, …))</td></tr>
+            <tr><td>17031</td><td>Cook</td><td>Illinois</td><td>POLYGON ((-87.94 42.15, -87.92 42.15, …))</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">A GeoDataFrame: one row per county, with its shape in the geometry column (coordinates shortened).</p>
+
+      <h3>The usual recipe: join your numbers to shapes</h3>
+      <p>Your data (say, median income by county) and the shapes usually come from different places. You join them on a shared key, just like a SQL <code>JOIN</code>, then color each shape by a value. A map colored this way is called a <strong>choropleth</strong>.</p>
+      <pre><code>import pandas as pd
+import geopandas as gpd
+
+counties = gpd.read_file("data/counties.geojson")                      # the shapes
+income = pd.read_csv("data/income.csv", dtype={"county_fips": str})    # the numbers
+
+counties = counties.merge(income, on="county_fips")                    # join on the key
+counties.plot(column="median_income", cmap="Blues", legend=True)       # color by value</code></pre>
+      <p>That <code>dtype={"county_fips": str}</code> matters. Counties are identified by a 5-digit <strong>FIPS code</strong>: 2 digits for the state, then 3 for the county. Los Angeles County is <code>06037</code> (California is 06). Read it as a number and it becomes 6037, and the join quietly fails. It's the zip-code trap from Module 1 again: codes are text.</p>
+
+      <h3>Maps can mislead</h3>
+      <ul>
+        <li><strong>Map rates, not raw counts.</strong> A map of "number of complaints" or "number of cases" is mostly a map of where people live. Divide by population (per 1,000 residents, or a percentage) to compare places fairly.</li>
+        <li><strong>Big areas grab attention.</strong> A huge, nearly empty county in Nevada covers more of the map than a small, crowded one in New Jersey. Remember that size on the map isn't how many people live there.</li>
+        <li><strong>Choose colors by what they show</strong> (section 4): one color from light to dark for amounts, two opposite colors when there's a meaningful middle.</li>
+        <li><strong>The Earth is round, maps are flat.</strong> Flattening it is called a <em>projection</em>, and every projection stretches something. For maps of the US, an equal-area projection keeps sizes fair. In geopandas, <code>counties.to_crs(epsg=5070)</code> switches to one (CRS stands for <em>coordinate reference system</em>).</li>
+      </ul>
+
+      <h3>Where the numbers come from</h3>
+      <p>Lesson 2.2 uses the <strong>American Community Survey (ACS)</strong> from the US Census Bureau. Every year it asks millions of households about income, education, housing and more. Because it's a survey, its numbers are <em>estimates</em> with a margin of error. Estimates for small counties are less precise, which is worth remembering when one tiny county stands out on your map.</p>
+
+      <!-- ------------------------------------------------------------------ 7 -->
+      <h2 id="dashboards">7. Dashboards <span class="muted">(Lesson 2.3)</span></h2>
+      <p>A <strong>dashboard</strong> is a page of charts and key numbers that someone checks again and again, often with controls to filter it. Think of a store manager checking today's sales, or a city tracking 311 response times by borough. A good one answers a few questions at a glance. A bad one shows everything and answers nothing.</p>
+      <p>Two Python packages make interactive charts and dashboards:</p>
+      <ul>
+        <li><strong>Plotly</strong> (<code>import plotly.express as px</code>) makes <em>interactive</em> charts: hover over a point to see its values, zoom, and click a legend entry to hide it. One line often does it: <code>px.scatter(seasons, x="rel_payroll", y="win_pct", hover_name="name")</code>.</li>
+        <li><strong>Streamlit</strong> (<code>import streamlit as st</code>) turns a Python script into a web page with buttons, dropdowns and sliders, without writing any web code. You write a normal <code>.py</code> file and run <code>streamlit run app.py</code> in a terminal, and it opens in your browser.</li>
+      </ul>
+      <pre><code>import pandas as pd
+import plotly.express as px
+import streamlit as st
+
+df = pd.read_csv("data/requests.csv")
+borough = st.selectbox("Borough", sorted(df["borough"].unique()))   # a dropdown
+picked = df[df["borough"] == borough]                              # filter, as in 1.1
+
+st.metric("Complaints", f"{len(picked):,}")                         # a big headline number
+top = picked["complaint_type"].value_counts().head(10)              # value_counts, as in 1.1
+st.plotly_chart(px.bar(x=top.values, y=top.index, orientation="h"))  # an interactive bar chart</code></pre>
+      <p>Every time the user picks a different borough, Streamlit reruns the script from the top with the new choice. That's the whole trick. Design habits for dashboards:</p>
+      <ul>
+        <li>Put the 2–4 most important numbers at the top, big.</li>
+        <li>Put filters in one row above the charts, and make every chart respond to them.</li>
+        <li>Keep each thing the same color everywhere: if Brooklyn is blue in one chart, it's blue in all of them.</li>
+        <li>Fewer charts that answer real questions beat a wall of every chart you could make.</li>
+      </ul>
+
+      <!-- ------------------------------------------------------------- check -->
+      <h2 id="check">Check yourself</h2>
+      <p class="muted">Answer each one in your head before opening it.</p>
+
+      <details><summary>1. You ran <code>import geopandas as gpd</code> and got <code>ModuleNotFoundError</code>. What happened, and how do you fix it?</summary>
+        <p>geopandas isn't installed in the Python your notebook uses. Run <code>%pip install geopandas</code> in a cell, restart the kernel, then run the import again. You only install once; you import in every notebook.</p></details>
+
+      <details><summary>2. You want to show how a city's population changed from 1950 to 2020. Which chart?</summary>
+        <p>A line chart: the question is about change over time.</p></details>
+
+      <details><summary>3. A bar chart's y-axis starts at 95 instead of 0, and one bar looks twice as tall as another. What's wrong?</summary>
+        <p>Bars must start at zero, because a bar's length stands for its value. Starting at 95 turns a small difference (say 98 vs 101) into what looks like a huge one.</p></details>
+
+      <details><summary>4. A map of "number of 311 complaints by county" shows the biggest counties darkest. What would make it fairer?</summary>
+        <p>Map a rate instead: complaints per 1,000 residents. Otherwise you're mostly mapping where people live.</p></details>
+
+      <details><summary>5. Your county income table and your county shapes won't merge: 0 rows match. Both have a <code>county_fips</code> column. What's the likely cause?</summary>
+        <p>One side read the FIPS codes as numbers, so <code>06037</code> became <code>6037</code>, or one side is a number and the other is text. Read them as text (<code>dtype={"county_fips": str}</code>) on both sides.</p></details>
+
+      <details><summary>6. What's the difference between the figure and the axes in matplotlib?</summary>
+        <p>The figure is the whole image (the sheet of paper). An axes is one chart on it, with its own marks, axis lines and title. One figure can hold several axes.</p></details>
+
+      <!-- ---------------------------------------------------------- glossary -->
+      <h2 id="glossary">Glossary</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td><strong>Package / library</strong></td><td>Code someone else wrote and shared, which you install and import. pandas, matplotlib and geopandas are packages.</td></tr>
+            <tr><td><strong>Module</strong></td><td>One file of Python code. A package is a folder of modules (<code>pyplot</code> is a module in matplotlib).</td></tr>
+            <tr><td><strong>pip / PyPI</strong></td><td>Python's installer, and the online index it downloads packages from.</td></tr>
+            <tr><td><strong>import … as …</strong></td><td>Loads an installed package into this notebook under a short nickname.</td></tr>
+            <tr><td><strong>Figure / axes</strong></td><td>In matplotlib: the whole image / one chart within it.</td></tr>
+            <tr><td><strong>Small multiples</strong></td><td>A grid of small charts sharing the same axes, one per group.</td></tr>
+            <tr><td><strong>Sequential / diverging colors</strong></td><td>One color light to dark (for amounts) / two opposite colors around a neutral middle (for above vs below).</td></tr>
+            <tr><td><strong>geopandas</strong></td><td>A package that adds shapes and maps to pandas.</td></tr>
+            <tr><td><strong>GeoDataFrame</strong></td><td>A DataFrame with a <code>geometry</code> column holding each row's shape.</td></tr>
+            <tr><td><strong>Choropleth</strong></td><td>A map with each area colored by a value.</td></tr>
+            <tr><td><strong>FIPS code</strong></td><td>The ID number for a US state (2 digits) or county (5 digits). Store it as text.</td></tr>
+            <tr><td><strong>Projection / CRS</strong></td><td>How the round Earth is flattened onto a map / the system that defines it.</td></tr>
+            <tr><td><strong>ACS</strong></td><td>The American Community Survey: the Census Bureau's yearly survey of income, housing and more.</td></tr>
+            <tr><td><strong>Dashboard</strong></td><td>A page of key numbers and charts, usually with filters, that people check regularly.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Up next</h2>
+      <ul>
+        <li><strong>2.1 <a href="../../data-viz/moneyball-charts/index.html">Moneyball Charts: show, don't tell</a></strong> Ten matplotlib charts on the baseball data from Lesson 1.3 <span class="muted">(intermediate)</span></li>
+        <li><strong>2.2 Mapping America:</strong> census data by county with geopandas <span class="muted">(coming soon)</span></li>
+        <li><strong>2.3 Build a dashboard</strong> with Plotly and Streamlit <span class="muted">(coming soon)</span></li>
+      </ul>
+      <p><a href="../index.html">← Back to the Data Analytics course</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a href="../../../courses.html">← All courses</a>
+    <span>Grayson Orr · Academy of Success</span>
+  </footer>
+  <script src="../../../js/progress.js"></script>
+</body>
+</html>
