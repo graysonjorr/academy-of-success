@@ -28,6 +28,9 @@ BUILT = {
     "4.3": ("chapter-4/section-3/index.html", "maisa-4-3", 8, "Multiplication rules, conditional probability, independence"),
     "4.4": ("chapter-4/section-4/index.html", "maisa-4-4", 8, "Counting rule, factorials, permutations, combinations"),
     "4.5": ("chapter-4/section-5/index.html", "maisa-4-5", 8, "Cards, committees, lotteries, the birthday problem"),
+    "5.1": ("chapter-5/section-1/index.html", "maisa-5-1", 8, "Random variables, probability distributions · 100-win seasons"),
+    "5.2": ("chapter-5/section-2/index.html", "maisa-5-2", 8, "Mean, variance, SD of a distribution · expected value"),
+    "5.3": ("chapter-5/section-3/index.html", "maisa-5-3", 8, "Binomial formula, binompdf/binomcdf, μ = np · a real-data check"),
     "8.1": ("chapter-8/section-1/index.html", "maisa-8-1", 8, "Hypotheses, Type I and II errors, critical values, the 5 steps, P-values"),
     "8.2": ("chapter-8/section-2/index.html", "maisa-8-2", 8, "σ known · traditional and P-value methods · TI-84 Z-Test"),
     "8.3": ("chapter-8/section-3/index.html", "maisa-8-3", 8, "σ unknown · t distribution, Table F · real MLB heights"),
@@ -41,6 +44,7 @@ QUIZZES = {
     2: ("chapter-2/quiz.html", "15 multiple-choice questions on 2.1–2.3"),
     3: ("chapter-3/quiz.html", "15 multiple-choice questions on 3.1–3.4"),
     4: ("chapter-4/quiz.html", "15 multiple-choice questions on 4.1–4.5"),
+    5: ("chapter-5/quiz.html", "15 multiple-choice questions on 5.1–5.3"),
     8: ("chapter-8/quiz.html", "15 multiple-choice questions on 8.1–8.4"),
     10: ("chapter-10/quiz.html", "15 multiple-choice questions on 10.1–10.2"),
 }
