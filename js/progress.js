@@ -65,7 +65,9 @@
         ["maisa-5-2", 8, "Mean, Variance, Standard Deviation, and Expectation"], ["maisa-5-3", 8, "The Binomial Distribution"]] },
       { name: "Normal Distribution", lessons: [["maisa-6-1", 8, "Normal Distributions"],
         ["maisa-6-2", 8, "Applications of the Normal Distribution"], ["maisa-6-3", 8, "The Central Limit Theorem"]] },
-      { name: "Confidence Intervals and Sample Size", lessons: soon(4) },
+      { name: "Confidence Intervals and Sample Size", lessons: [["maisa-7-1", 8, "Confidence Intervals"],
+        ["maisa-7-2", 8, "Confidence Intervals for the Mean When σ Is Known"], ["maisa-7-3", 8, "Confidence Intervals for the Mean When σ Is Unknown"],
+        ["maisa-7-4", 8, "Confidence Intervals and Sample Size for Proportions"]] },
       { name: "Hypothesis Testing", lessons: [["maisa-8-1", 8, "Steps in Hypothesis Testing"], ["maisa-8-2", 8, "z Test for a Mean"],
         ["maisa-8-3", 8, "t Test for a Mean"], ["maisa-8-4", 8, "z Test for a Proportion"]] },
       { num: 10, name: "Correlation and Regression", lessons: [["maisa-10-1", 8, "Correlation"], ["maisa-10-2", 8, "Regression"]] }, // the outline has no Chapter 9

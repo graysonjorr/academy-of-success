@@ -34,6 +34,10 @@ BUILT = {
     "6.1": ("chapter-6/section-1/index.html", "maisa-6-1", 8, "Standard normal curve, Table E, areas, finding z"),
     "6.2": ("chapter-6/section-2/index.html", "maisa-6-2", 8, "Converting to z, percentiles, checking normality · real MLB heights"),
     "6.3": ("chapter-6/section-3/index.html", "maisa-6-3", 8, "Sampling distributions, standard error, the CLT on real salaries"),
+    "7.1": ("chapter-7/section-1/index.html", "maisa-7-1", 8, "Point and interval estimates, what 95% confident means"),
+    "7.2": ("chapter-7/section-2/index.html", "maisa-7-2", 8, "z intervals, sample size for a mean · real MLB heights"),
+    "7.3": ("chapter-7/section-3/index.html", "maisa-7-3", 8, "t intervals, z or t, skewed data with large samples"),
+    "7.4": ("chapter-7/section-4/index.html", "maisa-7-4", 8, "Intervals and sample size for proportions, poll margins"),
     "8.1": ("chapter-8/section-1/index.html", "maisa-8-1", 8, "Hypotheses, Type I and II errors, critical values, the 5 steps, P-values"),
     "8.2": ("chapter-8/section-2/index.html", "maisa-8-2", 8, "σ known · traditional and P-value methods · TI-84 Z-Test"),
     "8.3": ("chapter-8/section-3/index.html", "maisa-8-3", 8, "σ unknown · t distribution, Table F · real MLB heights"),
@@ -49,6 +53,7 @@ QUIZZES = {
     4: ("chapter-4/quiz.html", "15 multiple-choice questions on 4.1–4.5"),
     5: ("chapter-5/quiz.html", "15 multiple-choice questions on 5.1–5.3"),
     6: ("chapter-6/quiz.html", "15 multiple-choice questions on 6.1–6.3"),
+    7: ("chapter-7/quiz.html", "15 multiple-choice questions on 7.1–7.4"),
     8: ("chapter-8/quiz.html", "15 multiple-choice questions on 8.1–8.4"),
     10: ("chapter-10/quiz.html", "15 multiple-choice questions on 10.1–10.2"),
 }
@@ -160,7 +165,6 @@ page = f'''<!doctype html>
       <div class="stats">
         <div class="stat"><strong>{len(CH)}</strong><span>chapters</span></div>
         <div class="stat"><strong>{nsec}</strong><span>sections</span></div>
-        <div class="stat"><strong>{len(BUILT)}</strong><span>ready now</span></div>
       </div>
       <div class="hero-actions"><button class="btn btn-primary" type="button" data-course-toggle="maisa-statistics">+ Add to my courses</button></div>
     </section>
