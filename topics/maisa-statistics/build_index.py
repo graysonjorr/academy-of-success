@@ -12,6 +12,10 @@ out = HERE / "index.html"
 
 # section number -> (href, progress key, number of practice questions, one-line description)
 BUILT = {
+    "1.1": ("chapter-1/section-1/index.html", "maisa-1-1", 8, "Populations and samples, parameters and statistics, sampling error"),
+    "1.2": ("chapter-1/section-2/index.html", "maisa-1-2", 8, "Qualitative/quantitative, discrete/continuous, the four levels · real MLB records"),
+    "1.3": ("chapter-1/section-3/index.html", "maisa-1-3", 8, "Random, systematic, stratified, cluster · biased samples · survey wording"),
+    "1.4": ("chapter-1/section-4/index.html", "maisa-1-4", 8, "Experiments vs observation, blinding, designs, misuses of statistics"),
     "8.1": ("chapter-8/section-1/index.html", "maisa-8-1", 8, "Hypotheses, Type I and II errors, critical values, the 5 steps, P-values"),
     "8.2": ("chapter-8/section-2/index.html", "maisa-8-2", 8, "σ known · traditional and P-value methods · TI-84 Z-Test"),
     "8.3": ("chapter-8/section-3/index.html", "maisa-8-3", 8, "σ unknown · t distribution, Table F · real MLB heights"),
@@ -21,6 +25,7 @@ BUILT = {
 }
 # chapter number -> (href, description) for chapter quizzes
 QUIZZES = {
+    1: ("chapter-1/quiz.html", "15 multiple-choice questions on 1.1–1.4"),
     8: ("chapter-8/quiz.html", "15 multiple-choice questions on 8.1–8.4"),
     10: ("chapter-10/quiz.html", "15 multiple-choice questions on 10.1–10.2"),
 }

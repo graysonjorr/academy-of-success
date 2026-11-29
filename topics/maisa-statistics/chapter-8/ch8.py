@@ -22,6 +22,8 @@ import numpy as np  # noqa: E402
 CH8 = Path(__file__).resolve().parent
 ROOT = CH8.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(CH8.parent))
+import sectionkit  # noqa: E402
 from lessonkit import DATA, render_practice_page  # noqa: E402,F401
 
 Z = NormalDist()
@@ -246,38 +248,7 @@ SECTIONS = {
 }
 
 
-def up_next(n):
-    items = []
-    for k, name in SECTIONS.items():
-        if k == n:
-            continue
-        items.append(f'<li><a href="../section-{k}/index.html"><strong>8.{k} {name}</strong></a></li>')
-    return f"""
-    <section class="prose">
-      <h2>Keep going</h2>
-      <ul>
-        {"".join(items)}
-        <li><a href="../quiz.html"><strong>Chapter 8 quiz</strong></a> <span class="muted">(15 questions, all four sections)</span></li>
-      </ul>
-      <p><a href="../../index.html">← Maisa Statistics course</a></p>
-    </section>
-"""
-
-
 def render_section(here, n, *, lede_html, notes_html, questions, minutes):
-    render_practice_page(
-        here / "index.html",
-        key=f"maisa-8-{n}",
-        page_title=f"8.{n} {SECTIONS[n]}",
-        crumbs=[("maisa statistics", "../../index.html"), ("chapter 8", "../../index.html#ch8"), (f"8.{n}", None)],
-        badges=[("Maisa Statistics", ""), ("Chapter 8 · Hypothesis Testing", ""), (f"Section 8.{n}", "")],
-        heading_html=f'8.{n} <span class="gradient-text">{SECTIONS[n]}.</span>',
-        lede_html=lede_html,
-        stats=[(len(questions), "practice questions"), (minutes, "minutes"), ("calculator", "+ tables")],
-        intro_html=notes_html,
-        questions=questions,
-        after_html=up_next(n),
-        root="../../../../",
-        legal="",
-    )
-    print(f"8.{n}: all numbers checked. Wrote notes + {len(questions)} questions to {here / 'index.html'}")
+    sectionkit.render_section(here, 8, n, chapter_title="Hypothesis Testing", sections=SECTIONS,
+                              quiz_note="15 questions, all four sections", lede_html=lede_html, notes_html=notes_html,
+                              questions=questions, minutes=minutes)

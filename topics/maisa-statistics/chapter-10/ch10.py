@@ -15,8 +15,10 @@ from pathlib import Path
 
 CH10 = Path(__file__).resolve().parent
 sys.path.insert(0, str(CH10.parent / "chapter-8"))
+sys.path.insert(0, str(CH10.parent))
+import sectionkit  # noqa: E402
 from ch8 import (BLUE, DATA, GRAY, INK, MUTED, ORANGE, RED, SURFACE, TABLE_F, figure, plt,  # noqa: E402,F401
-                 render_practice_page, save, t_crit, t_p_exact, t_p_range)
+                 save, t_crit, t_p_exact, t_p_range)
 import numpy as np  # noqa: E402,F401
 
 
@@ -151,35 +153,7 @@ def scatter(ax, xs, ys, *, line=None, title="", xlabel="x", ylabel="y", s=28, co
 SECTIONS = {1: "Correlation", 2: "Regression"}
 
 
-def up_next(n):
-    items = [f'<li><a href="../section-{k}/index.html"><strong>10.{k} {name}</strong></a></li>'
-             for k, name in SECTIONS.items() if k != n]
-    return f"""
-    <section class="prose">
-      <h2>Keep going</h2>
-      <ul>
-        {"".join(items)}
-        <li><a href="../quiz.html"><strong>Chapter 10 quiz</strong></a> <span class="muted">(15 questions, both sections)</span></li>
-      </ul>
-      <p><a href="../../index.html">← Maisa Statistics course</a></p>
-    </section>
-"""
-
-
 def render_section(here, n, *, lede_html, notes_html, questions, minutes):
-    render_practice_page(
-        here / "index.html",
-        key=f"maisa-10-{n}",
-        page_title=f"10.{n} {SECTIONS[n]}",
-        crumbs=[("maisa statistics", "../../index.html"), ("chapter 10", "../../index.html#ch10"), (f"10.{n}", None)],
-        badges=[("Maisa Statistics", ""), ("Chapter 10 · Correlation and Regression", ""), (f"Section 10.{n}", "")],
-        heading_html=f'10.{n} <span class="gradient-text">{SECTIONS[n]}.</span>',
-        lede_html=lede_html,
-        stats=[(len(questions), "practice questions"), (minutes, "minutes"), ("calculator", "+ tables")],
-        intro_html=notes_html,
-        questions=questions,
-        after_html=up_next(n),
-        root="../../../../",
-        legal="",
-    )
-    print(f"10.{n}: all numbers checked. Wrote notes + {len(questions)} questions to {here / 'index.html'}")
+    sectionkit.render_section(here, 10, n, chapter_title="Correlation and Regression", sections=SECTIONS,
+                              quiz_note="15 questions, both sections", lede_html=lede_html, notes_html=notes_html,
+                              questions=questions, minutes=minutes)

@@ -50,7 +50,9 @@
     ]) },
     // chapters are the modules; each section (1.1, 1.2, …) is a lesson
     { id: "maisa-statistics", name: "Maisa Statistics", href: "topics/maisa-statistics/index.html", modules: [
-      { name: "The Nature of Probability and Statistics", lessons: soon(4) },
+      { name: "The Nature of Probability and Statistics", lessons: [["maisa-1-1", 8, "Descriptive and Inferential Statistics"],
+        ["maisa-1-2", 8, "Variables and Types of Data"], ["maisa-1-3", 8, "Data Collection and Sampling Techniques"],
+        ["maisa-1-4", 8, "Experimental Design"]] },
       { name: "Frequency Distributions and Graphs", lessons: soon(3) },
       { name: "Data Description", lessons: soon(4) },
       { name: "Probability and Counting Rules", lessons: soon(5) },
