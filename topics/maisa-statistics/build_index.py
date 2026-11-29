@@ -16,10 +16,13 @@ BUILT = {
     "8.2": ("chapter-8/section-2/index.html", "maisa-8-2", 8, "σ known · traditional and P-value methods · TI-84 Z-Test"),
     "8.3": ("chapter-8/section-3/index.html", "maisa-8-3", 8, "σ unknown · t distribution, Table F · real MLB heights"),
     "8.4": ("chapter-8/section-4/index.html", "maisa-8-4", 8, "Proportions · 1-PropZTest · real MLB batting data"),
+    "10.1": ("chapter-10/section-1/index.html", "maisa-10-1", 8, "Scatter plots, r by hand, t test and Table I · real MLB payrolls"),
+    "10.2": ("chapter-10/section-2/index.html", "maisa-10-2", 8, "Least-squares line, predictions, r² · 10 runs ≈ 1 win"),
 }
 # chapter number -> (href, description) for chapter quizzes
 QUIZZES = {
     8: ("chapter-8/quiz.html", "15 multiple-choice questions on 8.1–8.4"),
+    10: ("chapter-10/quiz.html", "15 multiple-choice questions on 10.1–10.2"),
 }
 CH = [
  ("The Nature of Probability and Statistics", "What statistics is, the kinds of data you'll meet, and how data gets collected.",
@@ -143,7 +146,6 @@ page = f'''<!doctype html>
   <footer class="site-footer">
     <a href="../../courses.html">← All courses</a>
     <span>Grayson Orr · Academy of Success</span>
-    <p class="legal">AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.</p>
   </footer>
   <script src="../../js/progress.js"></script>
 </body>
