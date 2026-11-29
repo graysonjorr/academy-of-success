@@ -123,6 +123,20 @@ for i, (name, blurb, secs) in zip(NUMS, CH):
 {cards}
         </div>
       </div>''')
+groups.insert(0, f'''      <div class="module-group" id="practice">
+        <h3><span class="eyebrow">All chapters</span>Practice test</h3>
+        <p class="muted">Check yourself on the whole course before a final exam.</p>
+        <div class="module-list">
+          <a class="module-card" href="practice-test/index.html">
+            <span class="module-num">{QUIZ_ICON}</span>
+            <span class="module-body">
+              <strong>Practice test</strong>
+              <span>50 multiple-choice questions from every chapter, with a score for each chapter</span>
+            </span>
+            <span class="module-status">Take test →</span>
+          </a>
+        </div>
+      </div>''')
 ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19C5.5 19 8 6 12 6s6.5 13 10 13"/><path d="M2 19h20"/></svg>'
 page = f'''<!doctype html>
 <html lang="en">

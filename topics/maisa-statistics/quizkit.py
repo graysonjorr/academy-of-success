@@ -10,7 +10,7 @@ PAGE = """<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chapter {ch} Quiz: {title} · Academy of Success</title>
+  <title>{page_title} · Academy of Success</title>
   <link rel="stylesheet" href="{root}css/style.css">
 </head>
 <body>
@@ -37,15 +37,15 @@ PAGE = """<!doctype html>
   </header>
 
   <main class="container narrow">
-    <nav class="breadcrumb"><a href="{root}index.html">home</a> / <a href="../index.html">maisa statistics</a> / <a href="../index.html#ch{ch}">chapter {ch}</a> / quiz</nav>
+    <nav class="breadcrumb"><a href="{root}index.html">home</a> / <a href="../index.html">maisa statistics</a> / <a href="{back_href}">{crumb}</a> / {crumb_tail}</nav>
 
     <section class="lesson-hero">
-      <div class="badges"><span class="badge">Maisa Statistics</span><span class="badge">Chapter {ch} quiz</span></div>
-      <h1>Chapter {ch} quiz: <span class="gradient-text">{title}.</span></h1>
-      <p class="lede">{n} multiple-choice questions covering sections {sections}. {tools} Answer every question, then check your answers to see your score and why each answer is right. Retake it as often as you like; the options are shuffled each time.</p>
+      <div class="badges"><span class="badge">Maisa Statistics</span><span class="badge">{badge}</span></div>
+      <h1>{heading}</h1>
+      <p class="lede">{n} multiple-choice questions covering {covers}. {tools} Answer every question, then check your answers to see your score and why each answer is right. Retake it as often as you like; the options are shuffled each time.</p>
       <div class="stats">
         <div class="stat"><strong>{n}</strong><span>questions</span></div>
-        <div class="stat"><strong>~20</strong><span>minutes</span></div>
+        <div class="stat"><strong>{minutes}</strong><span>minutes</span></div>
         <div class="stat"><strong data-quiz-best>–</strong><span>your best score</span></div>
       </div>
     </section>
@@ -60,11 +60,11 @@ PAGE = """<!doctype html>
 
     <section class="quiz-result" data-quiz-result hidden tabindex="-1" aria-live="polite">
       <h2>Your score: <span data-quiz-score></span></h2>
-      <p data-quiz-message></p>
+      <p data-quiz-message></p>{breakdown_html}
       <p class="muted">Each question above now shows the right answer and why. Review the ones you missed, then try again.</p>
       <div class="hero-actions">
         <button class="btn btn-primary" type="button" data-quiz-retry>Try again</button>
-        <a class="btn" href="../index.html#ch{ch}">Back to Chapter {ch}</a>
+        <a class="btn" href="{back_href}">{back_label}</a>
       </div>
     </section>
   </main>
@@ -78,7 +78,7 @@ PAGE = """<!doctype html>
   (function () {{
     const QUESTIONS = {questions};
 
-    const BEST_KEY = "aos-quiz:maisa-ch{ch}";
+    const BEST_KEY = "{best_key}";
     const LETTERS = "ABCD";
     const form = document.getElementById("quiz");
     const list = form.querySelector("[data-quiz-questions]");
@@ -154,9 +154,9 @@ PAGE = """<!doctype html>
       document.querySelector("[data-quiz-score]").textContent = `${{score}} / ${{QUESTIONS.length}}`;
       document.querySelector("[data-quiz-message]").textContent =
         pct === 1 ? {perfect} :
-        pct >= 0.8 ? "Strong work. Read the explanations for any you missed and you're ready for the chapter test." :
+        pct >= 0.8 ? {msg_good} :
         pct >= 0.6 ? "A solid start. Revisit the sections listed under the questions you missed, then try again." :
-        "Worth another pass. Reread the notes sections listed under the questions you missed, then retake the quiz.";
+        "Worth another pass. Reread the notes sections listed under the questions you missed, then retake the quiz.";{breakdown_js}
       status.textContent = "";
       submit.hidden = true;
       result.hidden = false;
@@ -183,12 +183,61 @@ PAGE = """<!doctype html>
 """
 
 
-def write_quiz(out, *, ch, title, sections, tools, perfect, questions, root="../../../"):
-    """questions: dicts with q (HTML), options (4 HTML strings), answer (index), why, from_ (where it's taught)."""
+def _render(out, questions, root, **fields):
     for item in questions:
         assert len(item["options"]) == 4 and 0 <= item["answer"] < 4, item["q"]
-    data = [dict(q=x["q"], options=x["options"], answer=x["answer"], why=x["why"], **{"from": x["from_"]}) for x in questions]
+    data = []
+    for x in questions:
+        d = dict(q=x["q"], options=x["options"], answer=x["answer"], why=x["why"], **{"from": x["from_"]})
+        if "group" in x:
+            d["group"] = x["group"]
+        data.append(d)
     js = json.dumps(data, ensure_ascii=False, indent=6).replace("</", "<\\/")
-    page = PAGE.format(root=root, logo=LOGO, n=len(questions), questions=js, ch=ch, title=title,
-                       sections=sections, tools=tools, perfect=json.dumps(perfect, ensure_ascii=False))
-    out.write_text(page)
+    fields["perfect"] = json.dumps(fields["perfect"], ensure_ascii=False)
+    fields["msg_good"] = json.dumps(fields["msg_good"], ensure_ascii=False)
+    out.write_text(PAGE.format(root=root, logo=LOGO, n=len(questions), questions=js, **fields))
+
+
+def write_quiz(out, *, ch, title, sections, tools, perfect, questions, root="../../../"):
+    """A chapter quiz. questions: dicts with q (HTML), options (4 HTML strings), answer (index), why, from_."""
+    _render(out, questions, root, page_title=f"Chapter {ch} Quiz: {title}", back_href=f"../index.html#ch{ch}",
+            crumb=f"chapter {ch}", crumb_tail="quiz", badge=f"Chapter {ch} quiz",
+            heading=f'Chapter {ch} quiz: <span class="gradient-text">{title}.</span>', covers=f"sections {sections}",
+            tools=tools, minutes="~20", back_label=f"Back to Chapter {ch}", best_key=f"aos-quiz:maisa-ch{ch}",
+            perfect=perfect, msg_good="Strong work. Read the explanations for any you missed and you're ready for the chapter test.",
+            breakdown_html="", breakdown_js="")
+
+
+BREAKDOWN_HTML = """
+      <div class="table-wrap" data-quiz-breakdown><table>
+        <thead><tr><th>Chapter</th><th>Score</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>"""
+
+# Per-group (chapter) score table, filled in after checking. It's passed to str.format as a value, so its
+# braces are NOT doubled.
+BREAKDOWN_JS = """
+      const groups = [];
+      QUESTIONS.forEach((item, i) => {
+        let g = groups.find((x) => x.name === item.group);
+        if (!g) { g = { name: item.group, right: 0, total: 0 }; groups.push(g); }
+        g.total++;
+        if (Number(picks[i].value) === item.answer) g.right++;
+      });
+      document.querySelector("[data-quiz-breakdown] tbody").innerHTML = groups.map((g) => {
+        const p = g.right / g.total;
+        const note = p === 1 ? "All correct" : p >= 0.6 ? "Review the misses" : "Reread this chapter";
+        return `<tr><td>${g.name}</td><td>${g.right} / ${g.total}</td><td>${note}</td></tr>`;
+      }).join("");"""
+
+
+def write_test(out, *, title, heading, covers, tools, minutes, perfect, questions, best_key, root="../../../"):
+    """A cumulative test in its own folder under the course. Each question also needs a "group" (its chapter);
+    the results show a score per group."""
+    for q in questions:
+        assert q.get("group"), q["q"]
+    _render(out, questions, root, page_title=title, back_href="../index.html#practice", crumb="all chapters",
+            crumb_tail="practice test", badge="Practice test", heading=heading, covers=covers, tools=tools,
+            minutes=minutes, back_label="Back to the course", best_key=best_key, perfect=perfect,
+            msg_good="Strong work. Use the chapter table below to target what's left before the final.",
+            breakdown_html=BREAKDOWN_HTML, breakdown_js=BREAKDOWN_JS)
