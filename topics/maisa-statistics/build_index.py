@@ -19,6 +19,10 @@ BUILT = {
     "2.1": ("chapter-2/section-1/index.html", "maisa-2-1", 8, "Categorical, ungrouped and grouped distributions · limits, boundaries, width"),
     "2.2": ("chapter-2/section-2/index.html", "maisa-2-2", 8, "Histograms, polygons, ogives, shapes · real MLB heights and salaries"),
     "2.3": ("chapter-2/section-3/index.html", "maisa-2-3", 8, "Bar, Pareto, time series, pie, dotplot, stem-and-leaf"),
+    "3.1": ("chapter-3/section-1/index.html", "maisa-3-1", 8, "Mean, median, mode, midrange, weighted mean · real MLB salaries"),
+    "3.2": ("chapter-3/section-2/index.html", "maisa-3-2", 8, "Range, variance, SD, CVar, Chebyshev, empirical rule"),
+    "3.3": ("chapter-3/section-3/index.html", "maisa-3-3", 8, "z-scores, percentiles, quartiles, outliers · 1968 Tigers vs 2019 Twins"),
+    "3.4": ("chapter-3/section-4/index.html", "maisa-3-4", 8, "Five-number summaries, boxplots, comparing groups"),
     "8.1": ("chapter-8/section-1/index.html", "maisa-8-1", 8, "Hypotheses, Type I and II errors, critical values, the 5 steps, P-values"),
     "8.2": ("chapter-8/section-2/index.html", "maisa-8-2", 8, "σ known · traditional and P-value methods · TI-84 Z-Test"),
     "8.3": ("chapter-8/section-3/index.html", "maisa-8-3", 8, "σ unknown · t distribution, Table F · real MLB heights"),
@@ -30,6 +34,7 @@ BUILT = {
 QUIZZES = {
     1: ("chapter-1/quiz.html", "15 multiple-choice questions on 1.1–1.4"),
     2: ("chapter-2/quiz.html", "15 multiple-choice questions on 2.1–2.3"),
+    3: ("chapter-3/quiz.html", "15 multiple-choice questions on 3.1–3.4"),
     8: ("chapter-8/quiz.html", "15 multiple-choice questions on 8.1–8.4"),
     10: ("chapter-10/quiz.html", "15 multiple-choice questions on 10.1–10.2"),
 }
