@@ -31,7 +31,8 @@
       "Inference for Categorical Data: Proportions", "Inference for Quantitative Data: Means",
       "Inference for Categorical Data: Chi-Square", "Inference for Quantitative Data: Slopes",
     ], {
-      1: [["apstat-1-1", 10, "Graphing & Describing Data"], null, null],
+      1: [["apstat-1-1", 10, "Graphing & Describing Data"], ["apstat-1-2", 10, "Summary Statistics & Comparing Groups"],
+        ["apstat-1-3", 10, "The Normal Distribution"]],
     }) },
     { id: "ap-physics", name: "AP Physics 1", href: "topics/ap-physics/index.html", modules: unitModules([
       "Kinematics", "Force and Translational Dynamics", "Work, Energy, and Power", "Linear Momentum",

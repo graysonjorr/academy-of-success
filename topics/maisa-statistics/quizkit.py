@@ -1,5 +1,6 @@
-"""Shared page for the Maisa Statistics chapter quizzes (multiple choice, options shuffled in the browser,
-best score kept in this browser only). Each chapter's build_quiz.py supplies its questions and calls write_quiz().
+"""Shared quiz page (multiple choice, options shuffled in the browser, best score kept in this browser only).
+Each Maisa Statistics chapter's build_quiz.py supplies its questions and calls write_quiz(); the AP Statistics
+unit quizzes call write_unit_quiz(). The page defaults to Maisa Statistics; _render's course_* fields change it.
 """
 import json
 
@@ -37,10 +38,10 @@ PAGE = """<!doctype html>
   </header>
 
   <main class="container narrow">
-    <nav class="breadcrumb"><a href="{root}index.html">home</a> / <a href="../index.html">maisa statistics</a> / <a href="{back_href}">{crumb}</a> / {crumb_tail}</nav>
+    <nav class="breadcrumb"><a href="{root}index.html">home</a> / <a href="{course_href}">{course_crumb}</a> / <a href="{back_href}">{crumb}</a> / {crumb_tail}</nav>
 
     <section class="lesson-hero">
-      <div class="badges"><span class="badge">Maisa Statistics</span><span class="badge">{badge}</span></div>
+      <div class="badges"><span class="badge">{course_name}</span><span class="badge">{badge}</span></div>
       <h1>{heading}</h1>
       <p class="lede">{n} multiple-choice questions covering {covers}. {tools} Answer every question, then check your answers to see your score and why each answer is right. Retake it as often as you like; the options are shuffled each time.</p>
       <div class="stats">
@@ -70,8 +71,8 @@ PAGE = """<!doctype html>
   </main>
 
   <footer class="site-footer">
-    <a href="../index.html">← Maisa Statistics course</a>
-    <span>Grayson Orr · Academy of Success</span>
+    <a href="{course_href}">← {course_name} course</a>
+    <span>Grayson Orr · Academy of Success</span>{legal}
   </footer>
   <script src="{root}js/progress.js"></script>
   <script>
@@ -193,6 +194,10 @@ def _render(out, questions, root, **fields):
             d["group"] = x["group"]
         data.append(d)
     js = json.dumps(data, ensure_ascii=False, indent=6).replace("</", "<\\/")
+    fields.setdefault("course_name", "Maisa Statistics")
+    fields.setdefault("course_crumb", "maisa statistics")
+    fields.setdefault("course_href", "../index.html")
+    fields.setdefault("legal", "")
     fields["perfect"] = json.dumps(fields["perfect"], ensure_ascii=False)
     fields["msg_good"] = json.dumps(fields["msg_good"], ensure_ascii=False)
     out.write_text(PAGE.format(root=root, logo=LOGO, n=len(questions), questions=js, **fields))
@@ -241,3 +246,17 @@ def write_test(out, *, title, heading, covers, tools, minutes, perfect, question
             minutes=minutes, back_label="Back to the course", best_key=best_key, perfect=perfect,
             msg_good="Strong work. Use the chapter table below to target what's left before the final.",
             breakdown_html=BREAKDOWN_HTML, breakdown_js=BREAKDOWN_JS)
+
+
+AP_LEGAL = '\n    <p class="legal">AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.</p>'
+
+
+def write_unit_quiz(out, *, unit, title, topics, tools, perfect, questions, root="../../../"):
+    """An AP Statistics unit quiz at topics/ap-statistics/unit-N/quiz.html; "back" goes to the unit notes."""
+    _render(out, questions, root, page_title=f"Unit {unit} Quiz: {title}", back_href="index.html",
+            crumb=f"unit {unit}", crumb_tail="quiz", badge=f"Unit {unit} quiz",
+            heading=f'Unit {unit} quiz: <span class="gradient-text">{title}.</span>', covers=f"topics {topics}",
+            tools=tools, minutes="~25", back_label=f"Back to Unit {unit}", best_key=f"aos-quiz:apstat-unit{unit}",
+            perfect=perfect, msg_good=f"Strong work. Read the explanations for any you missed and you're ready for Unit {unit + 1}.",
+            breakdown_html="", breakdown_js="",
+            course_name="AP Statistics", course_crumb="ap statistics", legal=AP_LEGAL)
